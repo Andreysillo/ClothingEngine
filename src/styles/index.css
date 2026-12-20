@@ -2,14 +2,17 @@
 @import './base.css';
 @import './nav.css';
 @import './hero.css';
+@import './values.css';
 @import './marquee.css';
 @import './sections.css';
 @import './orbital.css';
 @import './process.css';
 @import './about.css';
+@import './faq.css';
 @import './contact.css';
 @import './treatments.css';
 @import './effects.css';
 @import './scroll.css';
 @import './panel.css';
 @import './utilities.css';
+@import './motion.css';

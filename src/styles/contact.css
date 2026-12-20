@@ -90,7 +90,7 @@
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: #fff;
-  transition: all .3s cubic-bezier(.2,.7,.2,1);
+  transition: background-color .3s cubic-bezier(.2,.7,.2,1), color .3s cubic-bezier(.2,.7,.2,1);
   cursor: pointer;
 }
 .contact-pill:hover { background: #fff; color: #000; }
@@ -110,3 +110,20 @@
   letter-spacing: 0.25em;
   color: var(--n-700);
 }
+
+.contact-cta {
+  height: 56px;
+  padding: 0 32px;
+  font-size: 13px;
+  margin-top: 40px;
+}
+.contact-pills { margin-top: 24px; }
+.contact-pill { padding: 12px 22px; font-size: 12px; border-color: rgba(255,255,255,0.3); }
+.contact-pill-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  opacity: 0.7;
+}
+.contact-pill:focus-visible, .contact-cta:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }

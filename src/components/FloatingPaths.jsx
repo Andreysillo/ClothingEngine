@@ -13,7 +13,7 @@ export const FloatingPaths = ({ position = 1 }) => {
     return arr;
   }, [position]);
   return (
-    <svg className={`fp fp-${position > 0 ? 'a' : 'b'}`} viewBox="0 0 696 316" fill="none" preserveAspectRatio="none">
+    <svg aria-hidden="true" className={`fp fp-${position > 0 ? 'a' : 'b'}`} viewBox="0 0 696 316" fill="none" preserveAspectRatio="none">
       <g>
         {paths.map((p, idx) => (
           <path key={idx} d={p.d} strokeOpacity={p.op} strokeWidth={p.w}/>

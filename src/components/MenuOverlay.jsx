@@ -7,6 +7,7 @@ export const MenuOverlay = ({ open, onClose, audio }) => {
     { label: '¿Por qué Clothing Engine?', href: '#why' },
     { label: 'Proceso', href: '#process' },
     { label: 'Nosotros', href: '#about' },
+    { label: 'Preguntas', href: '#faq' },
     { label: 'Contacto', href: '#contact' },
   ];
   return (

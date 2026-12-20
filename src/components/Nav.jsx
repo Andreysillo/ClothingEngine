@@ -30,12 +30,12 @@ export const Nav = ({ muted, onToggleMute, onOpenMenu, lang, onToggleLang, audio
           <span className="lang-sep">/</span>
           <span className={lang === 'en' ? 'lang-on' : ''}>EN</span>
         </button>
-        <button className="pill ghost icon-only"
+        <button className="pill ghost icon-only nav-mute"
                 onMouseEnter={audio.hover} onClick={() => { audio.click(); onToggleMute(); }}
                 aria-label="toggle audio">
           {muted ? <Icons.VolumeX size={16}/> : <Icons.Volume2 size={16}/>}
         </button>
-        <a className="pill ghost" href="#contact" onMouseEnter={audio.hover} onClick={audio.click}>{T('Contacto')}</a>
+        <a className="pill ghost nav-contact" href="#contact" onMouseEnter={audio.hover} onClick={audio.click}>{T('Contacto')}</a>
         <button className="pill solid" onMouseEnter={audio.hover} onClick={() => { audio.click(); onOpenMenu(); }}>{T('Menú')}</button>
       </div>
     </nav>

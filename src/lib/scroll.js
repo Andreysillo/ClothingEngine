@@ -22,3 +22,6 @@ export function subscribeScroll(fn) {
   fn(window.scrollY); // run once immediately
   return () => __scrollSubs.delete(fn);
 }
+
+export const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;

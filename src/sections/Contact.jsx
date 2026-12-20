@@ -1,11 +1,13 @@
 import * as Icons from '../components/Icons';
+import { CONTACT, whatsappLink } from '../config';
 import { T } from '../i18n';
 
 export function Contact({ audio }) {
+  const meetingLink = whatsappLink(T('Hola, quiero agendar una reunión gratis para mi tienda.'));
   const channels = [
-    { Icon: Icons.WhatsApp, label: 'WhatsApp', sub: '+57 300 000 0000' },
-    { Icon: Icons.Instagram, label: 'Instagram', sub: '@clothingengine' },
-    { Icon: Icons.Mail, label: 'Gmail', sub: 'hola@clothingengine.com' },
+    { Icon: Icons.WhatsApp, label: 'WhatsApp', sub: CONTACT.whatsappLabel, href: meetingLink },
+    { Icon: Icons.Instagram, label: 'Instagram', sub: '@' + CONTACT.instagram, href: `https://instagram.com/${CONTACT.instagram}` },
+    { Icon: Icons.Mail, label: 'Email', sub: CONTACT.email, href: `mailto:${CONTACT.email}` },
   ];
   return (
     <section className="contact-section" id="contact">
@@ -18,22 +20,30 @@ export function Contact({ audio }) {
 
       <div className="contact-content">
         <div className="section-tag" style={{ color: 'var(--n-500)' }}>
-          <span className="section-tag-num" style={{ borderColor: 'var(--n-700)' }}>05</span>
+          <span className="section-tag-num" style={{ borderColor: 'var(--n-700)' }}>06</span>
           {T('CONTACTO — HABLEMOS')}
         </div>
         <h2 className="section-title">{T('Hagámoslo')}<br/>{T('real.')}</h2>
         <p className="section-subtitle" style={{ textAlign: 'center', marginInline: 'auto' }}>
-          {T('Una respuesta en menos de 24 horas. Sin formularios. Sin promesas. Solo un mensaje y una llamada.')}
+          {T('Agenda una reunión gratis: conversamos sobre tu tienda y te decimos qué haríamos y cuánto costaría.')}
         </p>
+
+        <a className="pill solid contact-cta" href={meetingLink} target="_blank" rel="noopener noreferrer"
+           onMouseEnter={audio.hover} onClick={audio.click}>
+          {T('AGENDAR REUNIÓN GRATIS')} <Icons.ArrowDR size={14}/>
+        </a>
+
         <div className="contact-pills">
-          {channels.map(({ Icon, label, sub }) => (
-            <button key={label} className="contact-pill"
-                    onMouseEnter={audio.hover} onClick={audio.click}>
+          {channels.map(({ Icon, label, sub, href }) => (
+            <a key={label} className="contact-pill" href={href}
+               target={href.startsWith('http') ? '_blank' : undefined}
+               rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+               onMouseEnter={audio.hover} onClick={audio.click}>
               <Icon size={16}/>
               <span>{label}</span>
               <span className="dot"/>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: '0.15em', opacity: 0.7 }}>{sub}</span>
-            </button>
+              <span className="contact-pill-sub">{sub}</span>
+            </a>
           ))}
         </div>
       </div>

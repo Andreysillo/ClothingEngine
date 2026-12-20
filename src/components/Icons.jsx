@@ -1,6 +1,6 @@
 /* ===== Icons (inline SVG, no external lucide) ===== */
 const Icon = ({ d, size = 18, fill, stroke = "currentColor", sw = 1.6, children }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill={fill || "none"} stroke={stroke}
+  <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill={fill || "none"} stroke={stroke}
        strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">{children || (d && <path d={d}/>)}</svg>
 );
 

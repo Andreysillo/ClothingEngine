@@ -36,7 +36,7 @@
   justify-content: center;
   cursor: pointer;
   z-index: 5;
-  transition: all .3s;
+  transition: background-color .3s, border-color .3s;
 }
 .orbital-center::before, .orbital-center::after {
   content: '';
@@ -172,7 +172,7 @@
   letter-spacing: 0.15em;
   color: var(--n-300);
   cursor: pointer;
-  transition: all .25s;
+  transition: background-color .25s, color .25s, border-color .25s;
 }
 .related-chip:hover { background: #fff; color: #000; border-color: #fff; }
 

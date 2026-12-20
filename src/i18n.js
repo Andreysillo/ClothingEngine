@@ -23,10 +23,7 @@ const TIQ_EN = {
   'somos': 'we are',
   'moda': 'fashion',
   'dev nativo*': 'native dev*',
-  'llevamos tu tienda de ropa al siguiente nivel.': 'we take your clothing store to the next level.',
-  'tu problema, nuestro problema.': 'your problem, our problem.',
   'prendas vendidas / día': 'garments sold / day',
-  'VER SERVICIOS': 'VIEW SERVICES',
   'drops lanzados': 'drops launched',
 
   /* ===== Marquees ===== */
@@ -35,11 +32,9 @@ const TIQ_EN = {
   'Solo código puro': 'Pure code only',
   'Nativo': 'Native',
   'Seguro': 'Secure',
-  'Para moda': 'For fashion',
   'Todo en uno': 'All in one',
   'Sistema nativo': 'Native system',
   'Alta seguridad': 'High security',
-  'Para tiendas de ropa': 'For clothing stores',
   'Tu problema nuestro problema': 'Your problem our problem',
 
   /* ===== Manifesto ===== */
@@ -56,14 +51,9 @@ const TIQ_EN = {
   'Cada línea es nuestra. Sin dependencias frágiles, sin actualizaciones que rompen el carrito el viernes en la noche.':
     'Every line is ours. No fragile dependencies, no updates that break the cart on a Friday night.',
   'PRINCIPIO 01': 'PRINCIPLE 01',
-  'Para moda. Punto.': 'For fashion. Period.',
-  'Tallas, colores, drops, devoluciones, fotos como editorial. Construido desde adentro del retail, no genérico.':
-    'Sizes, colors, drops, returns, editorial photos. Built from inside retail, not generic.',
-  'VERTICAL ESPECÍFICO — FASHION': 'SPECIFIC VERTICAL — FASHION',
   'PRINCIPIO 02': 'PRINCIPLE 02',
   'Cuenta regresiva, stock liberado a la hora exacta, paneles que aguantan tráfico real sin caerse.':
     'Countdown, stock released at the exact hour, panels that handle real traffic without crashing.',
-  'CARGA — 10k usuarios concurrentes': 'LOAD — 10k concurrent users',
   'PRINCIPIO 03': 'PRINCIPLE 03',
   'Sin intermediarios.': 'No middlemen.',
   'Pasarela directa a tu cuenta. Cero comisiones por venta. El dinero llega completo.':
@@ -86,15 +76,7 @@ const TIQ_EN = {
   'Dos productos. Sin plantillas, sin plugins inflados. Código propio para que tu tienda no dependa de nadie.':
     'Two products. No templates, no bloated plugins. Our own code so your store depends on no one.',
   '/SERVICIO': '/SERVICE',
-  'Web Informativa High-End': 'High-End Brand Website',
-  'Una vitrina digital tan cuidada como la prenda. Tipografía, transiciones y storytelling diseñados para que la marca respire — sin temas reciclados.':
-    'A digital storefront as crafted as the garment. Typography, transitions and storytelling designed to let the brand breathe — no recycled themes.',
-  'Alta disponibilidad': 'High availability',
   'Entrega 3–5 semanas': 'Delivery 3–5 weeks',
-  'Inventario + Panel Admin': 'Inventory + Admin Panel',
-  'Un panel que tu equipo realmente usa. Stock por talla y color, fotos como en lookbook, métricas que dicen algo. Nativo, sin plugins.':
-    'A panel your team actually uses. Stock by size and color, lookbook-style photos, metrics that mean something. Native, no plugins.',
-  'Gestión visual': 'Visual management',
   'Estadísticas': 'Analytics',
   'Fotos de producto': 'Product photos',
   'Entrega 6–10 semanas': 'Delivery 6–10 weeks',
@@ -102,8 +84,6 @@ const TIQ_EN = {
   /* ===== Why / Orbital ===== */
   'POR QUÉ NOSOTROS': 'WHY US',
   'para moda*': 'for fashion*',
-  'Mientras otros crean sistemas para cualquier negocio, nosotros optimizamos e-commerces de moda. Cada característica nace de un problema real que vimos en tienda.':
-    'While others build systems for any business, we optimize fashion e-commerce. Every feature is born from a real problem we saw in-store.',
   'Haz click en cada nodo para explorar': 'Click each node to explore',
   'característica': 'feature',
   'Relacionado con': 'Related to',
@@ -134,8 +114,6 @@ const TIQ_EN = {
   'PROCESO — CÓMO TRABAJAMOS': 'PROCESS — HOW WE WORK',
   'Cómo trabajamos.': 'How we work.',
   'metodología orgánica*': 'organic methodology*',
-  'Sin sprints rígidos ni rituales. Cuatro momentos, ritmo orgánico, decisiones tomadas en llamada — no en tickets.':
-    'No rigid sprints or rituals. Four moments, organic pace, decisions made on a call — not in tickets.',
   'Reunión Inicial': 'Kickoff Meeting',
   'Te escuchamos durante una hora. Sin formularios. Sin pitch. Aprendemos cómo opera tu marca antes de proponer cualquier cosa.':
     'We listen for an hour. No forms. No pitch. We learn how your brand operates before proposing anything.',
@@ -206,13 +184,72 @@ const TIQ_EN = {
   'CONTACTO — HABLEMOS': "CONTACT — LET'S TALK",
   'Hagámoslo': "Let's make it",
   'real.': 'real.',
-  'Una respuesta en menos de 24 horas. Sin formularios. Sin promesas. Solo un mensaje y una llamada.':
-    'A reply in under 24 hours. No forms. No promises. Just a message and a call.',
+
+  /* ===== Second-hand positioning, values, FAQ, CTAs ===== */
+  "Preguntas": "FAQ",
+  "Páginas web y sistemas de inventario para tiendas de ropa de segunda mano.": "Websites and inventory systems for second-hand clothing stores.",
+  "páginas web y sistemas de inventario para tiendas de ropa de segunda mano.": "websites and inventory systems for second-hand clothing stores.",
+  "tú eliges qué necesitas.": "you choose what you need.",
+  "AGENDAR REUNIÓN GRATIS": "BOOK A FREE MEETING",
+  "Agendar reunión gratis": "Book a free meeting",
+  "Ver servicios": "See services",
+  "Para segunda mano": "For second-hand",
+  "Cada prenda": "Every garment",
+  "merece una": "deserves a",
+  "segunda vida.": "second life.",
+  "Para ropa de": "For second-hand",
+  "segunda mano": "clothing",
+  "Landing, panel": "Landing, panel",
+  "o ambos": "or both",
+  "Hecho en": "Made in",
+  "Costa Rica": "Costa Rica",
+  "VERTICAL — SEGUNDA MANO": "VERTICAL — SECOND-HAND",
+  "Para segunda mano. Punto.": "For second-hand. Period.",
+  "Piezas únicas, estado de cada prenda, drops y fotos como editorial. Construido desde adentro de una tienda real, no genérico.": "One-of-a-kind pieces, condition of every garment, drops and editorial photos. Built from inside a real store, not generic.",
+  "DROPS — A LA HORA EXACTA": "DROPS — ON THE EXACT HOUR",
+  "Drop-ready.": "Drop-ready.",
+  "Landing page a la medida": "Custom landing page",
+  "Una vitrina para tu tienda: tus fotos, tu estilo y un botón directo a WhatsApp o Instagram. Diseño propio, sin plantillas recicladas.": "A storefront for your shop: your photos, your style and a direct button to WhatsApp or Instagram. Original design, no recycled templates.",
+  "UI/UX": "UI/UX",
+  "Diseño responsive": "Responsive design",
+  "SEO": "SEO",
+  "Se puede pedir sola": "Available on its own",
+  "Se puede pedir solo": "Available on its own",
+  "Panel admin + inventario": "Admin panel + inventory",
+  "En segunda mano cada prenda es única. Súbela con fotos, talla, estado y precio, y márcala como vendida en un clic. Hecho para tu equipo, sin plugins.": "In second-hand, every garment is unique. Upload it with photos, size, condition and price, and mark it sold in one click. Built for your team, no plugins.",
+  "Piezas únicas": "One-of-a-kind pieces",
+  "¿Las dos? También. Lo definimos juntos en la reunión.": "Both? Sure. We define it together in the meeting.",
+  "Mientras otros crean sistemas para cualquier negocio, nosotros nos enfocamos en tiendas de ropa de segunda mano. Cada característica nace de un problema real que vimos en tienda.": "While others build systems for any business, we focus on second-hand clothing stores. Every feature comes from a real problem we saw in-store.",
+  "DEMO · DATOS DE EJEMPLO": "DEMO · SAMPLE DATA",
+  "Sin sprints rígidos ni rituales. Tres momentos, ritmo orgánico, decisiones tomadas en llamada — no en tickets.": "No rigid sprints or rituals. Three moments, an organic pace, decisions made on a call — not in tickets.",
+  "Para tiendas de segunda mano": "For second-hand stores",
+  "Clothing Engine.": "Clothing Engine.",
+  "Somos dos estudiantes de ingeniería.": "We are two engineering students.",
+  "estudia Ingeniería en Computación en el Tecnológico de Costa Rica (TEC).": "studies Computer Engineering at the Costa Rica Institute of Technology (TEC).",
+  "estudia Ingeniería en Sistemas y es dueño de": "studies Systems Engineering and owns",
+  ", una tienda de ropa de segunda mano: conoce el negocio desde adentro.": ", a second-hand clothing store, so the business is known from the inside.",
+  "Sin cuentas nuevas ni procesos corporativos: hablas directo con quienes construyen tu sistema.": "No account managers or corporate processes: you talk directly to the people who build your system.",
+  "PREGUNTAS FRECUENTES": "FREQUENTLY ASKED QUESTIONS",
+  "Antes de escribirnos.": "Before you write to us.",
+  "¿Cuánto cuesta?": "How much does it cost?",
+  "Depende de lo que necesites: una landing, un panel admin o ambos, y qué tan grande es tu catálogo. Lo vemos en una reunión gratis y después te enviamos una cotización.": "It depends on what you need: a landing page, an admin panel or both, and how large your catalog is. We go over it in a free meeting and then send you a quote.",
+  "¿Puedo pedir solo una de las dos cosas?": "Can I order just one of the two?",
+  "Sí. Puedes empezar con la landing y sumar el panel después, o al revés. Tú decides el alcance.": "Yes. You can start with the landing page and add the panel later, or the other way around. You decide the scope.",
+  "¿Qué necesito tener listo?": "What do I need to have ready?",
+  "Tu logo, fotos de algunas prendas y una idea de cómo vendes hoy: Instagram, WhatsApp o tienda física. Si te falta algo, lo resolvemos juntos.": "Your logo, photos of a few garments and an idea of how you sell today: Instagram, WhatsApp or a physical store. If something is missing, we sort it out together.",
+  "¿Qué pasa después de la entrega?": "What happens after delivery?",
+  "Te capacitamos, monitoreamos las primeras semanas y respondemos por WhatsApp.": "We train you, monitor the first weeks and answer on WhatsApp.",
+  "Hola, quiero agendar una reunión gratis para mi tienda.": "Hi, I'd like to book a free meeting for my store.",
+  "Agenda una reunión gratis: conversamos sobre tu tienda y te decimos qué haríamos y cuánto costaría.": "Book a free meeting: we talk about your store and tell you what we'd build and what it would cost.",
+  'Cerrar': 'Close',
+  'Saltar al contenido': 'Skip to content',
 };
 
 export function T(s) {
   if (__TIQ_LANG === 'en') {
-    return Object.prototype.hasOwnProperty.call(TIQ_EN, s) ? TIQ_EN[s] : s;
+    if (Object.prototype.hasOwnProperty.call(TIQ_EN, s)) return TIQ_EN[s];
+    if (import.meta.env.DEV && s) console.warn('[i18n] missing EN:', s);
+    return s;
   }
   return s;
 }

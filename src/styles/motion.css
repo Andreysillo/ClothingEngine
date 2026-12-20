@@ -1,0 +1,24 @@
+/* ===== Motion: scroll reveals + reduced-motion guard (keep last) ===== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-header,
+    .service-card,
+    .process-cta,
+    .faq-item,
+    .about-copy p {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+@keyframes reveal-rise { from { opacity: 0; transform: translateY(48px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}

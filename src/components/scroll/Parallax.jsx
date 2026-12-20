@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { subscribeScroll } from '../../lib/scroll';
+import { prefersReducedMotion, subscribeScroll } from '../../lib/scroll';
 
 /* ========================================================================
    1) Parallax — translates element on Y or X at a fractional speed
@@ -9,7 +9,7 @@ import { subscribeScroll } from '../../lib/scroll';
 export function Parallax({ speed = 0.2, axis = 'y', children, className = '', style, as: Tag = 'div' }) {
   const ref = useRef(null);
   useEffect(() => {
-    const el = ref.current; if (!el) return;
+    const el = ref.current; if (!el || prefersReducedMotion()) return;
     let center = 0;
     const measure = () => {
       const rect = el.getBoundingClientRect();

@@ -60,7 +60,7 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   border: 1px solid transparent;
-  transition: all .25s cubic-bezier(.2,.7,.2,1);
+  transition: background-color .25s cubic-bezier(.2,.7,.2,1), color .25s cubic-bezier(.2,.7,.2,1), border-color .25s cubic-bezier(.2,.7,.2,1);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -118,7 +118,7 @@
   align-items: center;
   justify-content: center;
   border: 1px solid currentColor;
-  transition: all .3s cubic-bezier(.2,.7,.2,1);
+  transition: background-color .3s cubic-bezier(.2,.7,.2,1), color .3s cubic-bezier(.2,.7,.2,1);
   cursor: pointer;
 }
 .icon-btn:hover { background: currentColor; }
@@ -168,4 +168,14 @@
   font-family: 'JetBrains Mono', monospace;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .nav-contact { display: none; }   /* still in the menu overlay */
+  .nav-brand, .nav.scrolled .nav-brand { font-size: 16px; white-space: nowrap; }
+  .nav { padding-inline: 16px; }
+  .nav-actions { gap: 6px; }
+}
+@media (max-width: 420px) {
+  .nav-mute { display: none; }
 }

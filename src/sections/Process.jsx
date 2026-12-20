@@ -46,7 +46,7 @@ function ProcessRow({ step, idx }) {
       <div className="process-content">
         <div className="process-num">{step.num}</div>
         <div className="process-body">
-          <h4 className="process-title">{T(step.title)}</h4>
+          <h3 className="process-title">{T(step.title)}</h3>
           <p className="process-desc">{T(step.desc)}</p>
         </div>
       </div>
@@ -67,12 +67,12 @@ export function Process({ audio }) {
       <div className="container">
         <div className="section-header">
           <div className="section-tag"><span className="section-tag-num">03</span> {T('PROCESO — CÓMO TRABAJAMOS')}</div>
-          <div className="section-title smaller">
+          <h2 className="section-title smaller">
             {T('Cómo trabajamos.')}
             <span className="float-pill" style={{ transform: 'rotate(-2deg)', right: '6%', top: '-18px' }}>{T('metodología orgánica*')}</span>
-          </div>
+          </h2>
           <p className="section-subtitle">
-            {T('Sin sprints rígidos ni rituales. Cuatro momentos, ritmo orgánico, decisiones tomadas en llamada — no en tickets.')}
+            {T('Sin sprints rígidos ni rituales. Tres momentos, ritmo orgánico, decisiones tomadas en llamada — no en tickets.')}
           </p>
         </div>
 
@@ -85,7 +85,7 @@ export function Process({ audio }) {
           <Magnetic strength={0.06}>
             <div className="cta-cluster">
               <a href="#contact" className="icon-btn"
-                 onMouseEnter={audio.hover} onClick={audio.click} aria-label="iniciar proyecto"
+                 onMouseEnter={audio.hover} onClick={audio.click} tabIndex={-1} aria-hidden="true"
                  style={{ borderColor: '#fff', color: '#fff' }}>
                 <Icons.ArrowR size={18}/>
               </a>

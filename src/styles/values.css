@@ -1,0 +1,72 @@
+/* ===== VALUES — big light statement + three line icons ===== */
+.values {
+  position: relative;
+  background: #161616;
+  color: #fff;
+  padding: clamp(72px, 10vw, 160px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 112px);
+  display: grid;
+  gap: clamp(64px, 9vw, 144px);
+}
+
+.values-title {
+  justify-self: end;
+  text-align: right;
+  font-size: clamp(44px, 8.4vw, 136px);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+.values-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.values-line > span { display: inline-block; }
+
+.values-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+.values-item {
+  display: grid;
+  gap: 20px;
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.values-item svg { width: 48px; height: 48px; }
+
+@media (max-width: 700px) {
+  .values-list { grid-template-columns: 1fr; }
+  .values-item { grid-template-columns: 48px 1fr; align-items: center; }
+}
+
+/* Scroll-driven reveal: lines rise out of their mask, icons draw their strokes.
+   Browsers without view timelines simply show the finished state. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .values-line > span {
+      animation: values-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+    .values-line:nth-child(2) > span { animation-range: entry 20% cover 40%; }
+    .values-line:nth-child(3) > span { animation-range: entry 30% cover 45%; }
+
+    .values-item svg :is(path, rect, circle) {
+      stroke-dasharray: 1;
+      animation: values-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .values-item span {
+      animation: values-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+  }
+}
+@keyframes values-rise { from { transform: translateY(105%); } }
+@keyframes values-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes values-fade { from { opacity: 0; transform: translateY(12px); } }

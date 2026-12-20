@@ -11,10 +11,10 @@ export function Manifesto({ audio }) {
     {
       num: '/M.01',
       side: 'PRINCIPIO 01',
-      title: 'Para moda. Punto.',
-      desc: 'Tallas, colores, drops, devoluciones, fotos como editorial. Construido desde adentro del retail, no genérico.',
+      title: 'Para segunda mano. Punto.',
+      desc: 'Piezas únicas, estado de cada prenda, drops y fotos como editorial. Construido desde adentro de una tienda real, no genérico.',
       alt: false,
-      meta: 'VERTICAL ESPECÍFICO — FASHION'
+      meta: 'VERTICAL — SEGUNDA MANO'
     },
     {
       num: '/M.02',
@@ -22,7 +22,7 @@ export function Manifesto({ audio }) {
       title: 'Drop-ready.',
       desc: 'Cuenta regresiva, stock liberado a la hora exacta, paneles que aguantan tráfico real sin caerse.',
       alt: true,
-      meta: 'CARGA — 10k usuarios concurrentes'
+      meta: 'DROPS — A LA HORA EXACTA'
     },
     {
       num: '/M.03',
@@ -105,7 +105,7 @@ export function Manifesto({ audio }) {
           <Magnetic strength={0.06}>
             <div className="cta-cluster" style={{ alignSelf: 'flex-start', marginTop: 32 }}>
               <a href="#contact" className="icon-btn"
-                 onMouseEnter={audio.hover} onClick={audio.click} aria-label="contacto"
+                 onMouseEnter={audio.hover} onClick={audio.click} tabIndex={-1} aria-hidden="true"
                  style={{ borderColor: '#fff', color: '#fff' }}>
                 <Icons.ArrowR size={18}/>
               </a>

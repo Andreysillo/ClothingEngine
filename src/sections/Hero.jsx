@@ -24,18 +24,21 @@ export function Hero({ audio }) {
       </div>
 
       {/* Staggered hero words — parallax at different speeds */}
+      <h1 className="sr-only">
+        Clothing Engine — {T('Páginas web y sistemas de inventario para tiendas de ropa de segunda mano.')}
+      </h1>
       <div className="hero-stage">
         <Parallax speed={0.35} className="hero-word-wrap"
                   style={{ position: 'absolute', left: '4%', top: '4%' }}>
-          <h1 className="hero-word w1">{T('somos')}</h1>
+          <div className="hero-word w1" aria-hidden="true">{T('somos')}</div>
         </Parallax>
         <Parallax speed={0.3} className="hero-word-wrap"
                   style={{ position: 'absolute', left: '4%', top: '36%' }}>
-          <h1 className="hero-word w2">clothing</h1>
+          <div className="hero-word w2" aria-hidden="true">clothing</div>
         </Parallax>
         <Parallax speed={0.25} className="hero-word-wrap"
                   style={{ position: 'absolute', right: '4%', top: '62%' }}>
-          <h1 className="hero-word w3">engine<span className="hero-word-dot">.</span></h1>
+          <div className="hero-word w3" aria-hidden="true">engine<span className="hero-word-dot">.</span></div>
         </Parallax>
 
         <Parallax speed={0.6} style={{ position: 'absolute', top: '22%', left: '32%', zIndex: 5 }}>
@@ -43,10 +46,10 @@ export function Hero({ audio }) {
         </Parallax>
 
         {/* description — tucked under the navbar, top right */}
-        <Parallax speed={0.15} style={{ position: 'absolute', right: '4%', top: '11%', zIndex: 5, maxWidth: 300 }}>
-          <p className="hero-desc" style={{ textAlign: 'right' }}>
-            {T('llevamos tu tienda de ropa al siguiente nivel.')}<br/>
-            <strong>{T('tu problema, nuestro problema.')}</strong>
+        <Parallax speed={0.15} className="hero-desc-wrap">
+          <p className="hero-desc">
+            {T('páginas web y sistemas de inventario para tiendas de ropa de segunda mano.')}<br/>
+            <strong>{T('tú eliges qué necesitas.')}</strong>
           </p>
         </Parallax>
       </div>
@@ -56,17 +59,21 @@ export function Hero({ audio }) {
         <div className="hero-cta">
           <Magnetic strength={0.06}>
             <div className="cta-cluster">
-              <a href="#services" className="icon-btn"
-                 onMouseEnter={audio.hover} onClick={audio.click} aria-label="ver servicios"
+              <a href="#contact" className="icon-btn"
+                 onMouseEnter={audio.hover} onClick={audio.click} tabIndex={-1} aria-hidden="true"
                  style={{ borderColor: '#fff', color: '#fff' }}>
                 <Icons.ArrowR size={18}/>
               </a>
-              <a href="#services" className="pill solid"
+              <a href="#contact" className="pill solid"
                  onMouseEnter={audio.hover} onClick={audio.click}>
-                {T('VER SERVICIOS')} <Icons.ArrowDR size={12}/>
+                {T('AGENDAR REUNIÓN GRATIS')} <Icons.ArrowDR size={12}/>
               </a>
             </div>
           </Magnetic>
+          <a href="#services" className="pill ghost hero-secondary"
+             onMouseEnter={audio.hover} onClick={audio.click}>
+            {T('Ver servicios')}
+          </a>
         </div>
       </div>
 

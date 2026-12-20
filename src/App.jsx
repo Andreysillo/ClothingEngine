@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { SETTINGS } from './config';
-import { setI18nLang } from './i18n';
+import { setI18nLang, T } from './i18n';
 import { useAudioSystem } from './hooks/useAudioSystem';
 import { Nav } from './components/Nav';
 import { MenuOverlay } from './components/MenuOverlay';
@@ -16,6 +16,9 @@ import { ElPanel } from './sections/ElPanel';
 import { Process } from './sections/Process';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
+import { Values } from './sections/Values';
+import { Faq } from './sections/Faq';
+import { prefersReducedMotion } from './lib/scroll';
 
 export default function App() {
   const t = SETTINGS;
@@ -44,7 +47,7 @@ export default function App() {
     document.body.classList.toggle('no-cursor', !t.customCursor);
     // Only hide native cursor when user has a fine pointer
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    document.body.classList.toggle('cursor-on', t.customCursor && fine);
+    document.body.classList.toggle('cursor-on', t.customCursor && fine && !prefersReducedMotion());
   }, [t.showFloatingPaths, t.customCursor]);
 
   // hero treatment swap
@@ -56,8 +59,9 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main">{T('Saltar al contenido')}</a>
       <SvgDefs/>
-      {t.customCursor && <CustomCursor/>}
+      {t.customCursor && !prefersReducedMotion() && <CustomCursor/>}
 
       <Nav muted={audio.muted}
            onToggleMute={() => audio.setMuted((m) => !m)}
@@ -67,10 +71,13 @@ export default function App() {
            audio={audio}/>
       <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} audio={audio}/>
 
+      <main id="main">
       <Hero audio={audio}/>
 
       <Marquee variant="light" speed={18}
-               items={['No plugins','No plantillas','Solo código puro','Nativo','Seguro','Para moda']}/>
+               items={['No plugins','No plantillas','Solo código puro','Nativo','Seguro','Para segunda mano']}/>
+
+      <Values/>
 
       <Manifesto audio={audio}/>
 
@@ -85,13 +92,16 @@ export default function App() {
       <Process audio={audio}/>
 
       <Marquee variant="gray" reverse speed={t.marqueeSpeed}
-               items={['Todo en uno','Sistema nativo','Alta seguridad','Para tiendas de ropa','Tu problema nuestro problema','Clothing Engine.']}/>
+               items={['Todo en uno','Sistema nativo','Alta seguridad','Para tiendas de segunda mano','Tu problema nuestro problema','Clothing Engine.']}/>
 
       <Curtain>
         <About/>
       </Curtain>
 
+      <Faq audio={audio}/>
+
       <Contact audio={audio}/>
+      </main>
     </>
   );
 }

@@ -20,11 +20,11 @@ function PanelDevice({ active }) {
           <div className="d3d-bar">
             <span className="d3d-dot"/><span className="d3d-dot"/><span className="d3d-dot"/>
             <span className="d3d-bar-title">CE // {state.key.toUpperCase()}</span>
-            <span className="d3d-bar-meta">v2.6 — STABLE</span>
+            <span className="d3d-bar-meta">{T('DEMO · DATOS DE EJEMPLO')}</span>
           </div>
           <div className="d3d-body" style={{ padding: 24, gap: 12, fontSize: 12 }}>
             <div className="panel-state-key">{state.key}</div>
-            <h4 className="panel-state-title">{T(state.title)}</h4>
+            <div className="panel-state-title">{T(state.title)}</div>
 
             {state.metrics.map(([k, v]) => (
               <div key={k} className="d3d-row" style={{ fontSize: 12 }}>
@@ -72,7 +72,7 @@ export function ElPanel() {
       <div className="container">
         <div className="section-header">
           <div className="section-tag"><span className="section-tag-num">/X</span> {T('EL PANEL — DESLIZA PARA EXPLORAR')}</div>
-          <div className="section-title smaller">{T('El panel admin.')}<span className="float-pill" style={{ transform: 'rotate(2deg)', right: '6%', top: '-18px' }}>scrollytelling*</span></div>
+          <h2 className="section-title smaller">{T('El panel admin.')}<span className="float-pill" style={{ transform: 'rotate(2deg)', right: '6%', top: '-18px' }}>scrollytelling*</span></h2>
           <p className="section-subtitle">{T('Cinco estados, una sola interfaz. Desliza para ver cómo se siente operar tu tienda desde adentro.')}</p>
         </div>
       </div>

@@ -64,10 +64,10 @@ function Orbital({ audio }) {
         <div className="orbital-ring r1"/>
         <div className="orbital-ring r2"/>
 
-        <div className="orbital-center" onClick={close}
-             onMouseEnter={audio.hover}>
+        <button type="button" className="orbital-center" onClick={close}
+             onMouseEnter={audio.hover} aria-label={T('Cerrar')}>
           <span className="orbital-center-dot"/>
-        </div>
+        </button>
 
         {FEATURES.map((f, i) => {
           const isRelated = activeFeat?.related?.includes(f.key);
@@ -76,12 +76,12 @@ function Orbital({ audio }) {
           if (active === i) cls += ' active';
           else if (isRelated) cls += ' related';
           return (
-            <div key={f.key} ref={(el) => { nodesRef.current[i] = el; }} className={cls}
+            <button type="button" key={f.key} ref={(el) => { nodesRef.current[i] = el; }} className={cls}
                  onMouseEnter={audio.hover}
                  onClick={(e) => { e.stopPropagation(); onNodeClick(i); }}
-                 title={f.title}>
+                 aria-label={T(f.title)} aria-pressed={active === i} title={T(f.title)}>
               <IconComp size={20}/>
-            </div>
+            </button>
           );
         })}
       </div>
@@ -89,7 +89,7 @@ function Orbital({ audio }) {
       {activeFeat && (
         <div className="orbital-popup open" key={activeFeat.key}>
           <div className="orbital-popup-num">/0{active + 1} — {T('característica')}</div>
-          <h4 className="orbital-popup-title">{T(activeFeat.title)}</h4>
+          <h3 className="orbital-popup-title">{T(activeFeat.title)}</h3>
           <div className="impl-bar"/>
           <p className="orbital-popup-desc">{T(activeFeat.desc)}</p>
           <div className="related-row">
@@ -118,12 +118,12 @@ export function Why({ audio }) {
       <div className="container">
         <div className="section-header">
           <div className="section-tag"><span className="section-tag-num">02</span> {T('POR QUÉ NOSOTROS')}</div>
-          <div className="section-title smaller">
+          <h2 className="section-title smaller">
             {T('¿Por qué Clothing Engine?')}
             <span className="float-pill" style={{ transform: 'rotate(3deg)', right: '12%', top: '-18px' }}>{T('para moda*')}</span>
-          </div>
+          </h2>
           <p className="section-subtitle">
-            {T('Mientras otros crean sistemas para cualquier negocio, nosotros optimizamos e-commerces de moda. Cada característica nace de un problema real que vimos en tienda.')}
+            {T('Mientras otros crean sistemas para cualquier negocio, nosotros nos enfocamos en tiendas de ropa de segunda mano. Cada característica nace de un problema real que vimos en tienda.')}
           </p>
         </div>
 

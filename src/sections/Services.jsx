@@ -8,15 +8,17 @@ export function Services({ audio }) {
   const cards = [
     {
       num: '01',
-      title: 'Web Informativa High-End',
-      desc: 'Una vitrina digital tan cuidada como la prenda. Tipografía, transiciones y storytelling diseñados para que la marca respire — sin temas reciclados.',
-      tags: ['UI/UX', 'Alta disponibilidad', 'SEO'],
+      title: 'Landing page a la medida',
+      desc: 'Una vitrina para tu tienda: tus fotos, tu estilo y un botón directo a WhatsApp o Instagram. Diseño propio, sin plantillas recicladas.',
+      tags: ['UI/UX', 'Diseño responsive', 'SEO'],
+      foot: 'Se puede pedir sola',
     },
     {
       num: '02',
-      title: 'Inventario + Panel Admin',
-      desc: 'Un panel que tu equipo realmente usa. Stock por talla y color, fotos como en lookbook, métricas que dicen algo. Nativo, sin plugins.',
-      tags: ['Gestión visual', 'Estadísticas', 'Fotos de producto'],
+      title: 'Panel admin + inventario',
+      desc: 'En segunda mano cada prenda es única. Súbela con fotos, talla, estado y precio, y márcala como vendida en un clic. Hecho para tu equipo, sin plugins.',
+      tags: ['Piezas únicas', 'Fotos de producto', 'Estadísticas'],
+      foot: 'Se puede pedir solo',
     },
   ];
   return (
@@ -26,10 +28,10 @@ export function Services({ audio }) {
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div className="section-header">
           <div className="section-tag"><span className="section-tag-num">01</span> {T('SERVICIOS — LO QUE HACEMOS')}</div>
-          <div className="section-title smaller">
+          <h2 className="section-title smaller">
             {T('Lo que construimos')}
             <span className="float-pill" style={{ transform: 'rotate(3deg)', right: '8%', top: '-22px' }}>{T('nativo*')}</span>
-          </div>
+          </h2>
           <p className="section-subtitle" style={{ color: 'var(--n-500)' }}>
             {T('Dos productos. Sin plantillas, sin plugins inflados. Código propio para que tu tienda no dependa de nadie.')}
           </p>
@@ -38,9 +40,7 @@ export function Services({ audio }) {
         <div className="services-grid">
           {cards.map((c) => (
             <Tilt3D key={c.num} max={6} scale={1.01}>
-              <article className="service-card"
-                       onMouseEnter={audio.hover}
-                       onClick={audio.click}>
+              <article className="service-card" onMouseEnter={audio.hover}>
                 <div className="flex between center">
                   <div className="service-num">{c.num}</div>
                   <div className="mono" style={{ fontSize: 10, color: 'var(--n-600)' }}>/SERVICIO</div>
@@ -58,6 +58,11 @@ export function Services({ audio }) {
             </Tilt3D>
           ))}
         </div>
+
+        <p className="services-both">
+          {T('¿Las dos? También. Lo definimos juntos en la reunión.')}{' '}
+          <a href="#contact" onMouseEnter={audio.hover} onClick={audio.click}>{T('Agendar reunión gratis')} <Icons.ArrowDR size={12}/></a>
+        </p>
       </div>
     </section>
   );
