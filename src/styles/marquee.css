@@ -1,0 +1,38 @@
+/* ===== MARQUEE ===== */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  padding: 22px 0;
+  position: relative;
+}
+.marquee.light {
+  background: #fff;
+  border-color: var(--n-200);
+  color: #000;
+}
+.marquee.gray {
+  background: var(--n-100);
+  border-color: var(--n-200);
+  color: #000;
+}
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  white-space: nowrap;
+  animation: marqueeMove 28s linear infinite;
+  width: max-content;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(20px, 2.4vw, 32px);
+}
+.marquee.fast .marquee-track { animation-duration: 18s; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track.reverse { animation-direction: reverse; }
+.marquee-dot { color: var(--n-300); }
+.marquee.gray .marquee-dot { color: var(--n-400); }
+@keyframes marqueeMove {
+  to { transform: translateX(-50%); }
+}

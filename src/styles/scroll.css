@@ -1,0 +1,195 @@
+/* ========================================================================
+   SCROLL-DRIVEN EFFECTS
+   ======================================================================== */
+
+/* Scroll-snap proximity */
+html { scroll-behavior: smooth; }
+
+/* Parallax (transform applied via JS) */
+.parallax { will-change: transform; }
+
+/* Scroll zoom */
+.scroll-zoom { transform-origin: center; will-change: transform, opacity; }
+
+/* --- Horizontal scroll trigger --- */
+.hscroll-wrap {
+  position: relative;
+  background: #000;
+  color: #fff;
+}
+.hscroll-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.hscroll-track {
+  display: flex;
+  gap: 24px;
+  padding: 0 8vw;
+  will-change: transform;
+  align-items: stretch;
+}
+.hscroll-slide {
+  flex: 0 0 auto;
+  width: 84vw;
+  max-width: 1200px;
+  height: 72vh;
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hscroll-slide.alt { background: #fff; color: #000; border-color: var(--n-200); }
+.hscroll-slide-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--n-500);
+}
+.hscroll-slide.alt .hscroll-slide-num { color: var(--n-500); }
+.hscroll-slide-title {
+  font-size: clamp(48px, 8vw, 140px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.hscroll-slide-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.hscroll-slide-desc {
+  font-size: 16px;
+  max-width: 380px;
+  color: var(--n-400);
+  line-height: 1.5;
+}
+.hscroll-slide.alt .hscroll-slide-desc { color: var(--n-600); }
+.hscroll-slide-side {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--n-500);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  position: absolute;
+  right: 24px;
+  top: 56px;
+}
+
+/* Progress bar at bottom of pin */
+.hscroll-progress {
+  position: absolute;
+  bottom: 32px;
+  left: 8vw;
+  right: 8vw;
+  height: 2px;
+  background: var(--n-800);
+  z-index: 5;
+}
+.hscroll-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #fff;
+  width: 0%;
+  transition: width 0.08s linear;
+}
+
+/* --- Scrollytell --- */
+.scrolly {
+  background: #000;
+  color: #fff;
+  position: relative;
+}
+.scrolly-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  padding: 0 32px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.scrolly.side-left .scrolly-sticky { order: 1; }
+.scrolly.side-left .scrolly-steps { order: 2; }
+.scrolly.side-right .scrolly-sticky { order: 2; }
+.scrolly.side-right .scrolly-steps { order: 1; }
+
+.scrolly-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scrolly-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 60vh;
+  padding: 40vh 0;
+}
+.scrolly-step {
+  opacity: 0.3;
+  transition: opacity .5s ease;
+}
+.scrolly-step.active { opacity: 1; }
+.scrolly-step h3 {
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin-bottom: 16px;
+}
+.scrolly-step p {
+  color: var(--n-400);
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 420px;
+}
+.scrolly-step .step-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--n-500);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+.scrolly-step .step-num::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: currentColor;
+}
+
+@media (max-width: 880px) {
+  .scrolly-grid { grid-template-columns: 1fr; }
+  .scrolly-sticky { position: relative; height: auto; padding: 40px 0; }
+  .scrolly-steps { padding: 20px 0; gap: 30vh; }
+}
+
+/* --- Curtain --- */
+.curtain {
+  position: relative;
+  z-index: 2;
+}
+.curtain-inner {
+  will-change: transform, border-radius;
+  position: relative;
+  background: inherit;
+  overflow: hidden;
+}

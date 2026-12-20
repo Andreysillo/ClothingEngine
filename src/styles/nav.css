@@ -1,0 +1,171 @@
+/* ===== NAV ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  transition: padding .35s cubic-bezier(.2,.7,.2,1),
+              background .35s ease,
+              border-color .35s ease,
+              backdrop-filter .35s ease;
+  border-bottom: 1px solid transparent;
+}
+/* Condensed adaptive bar once scrolled past the hero — keeps the logo and
+   controls legible over both dark and light sections at all times. */
+.nav.scrolled {
+  padding: 12px 32px;
+  background: rgba(8,8,8,0.78);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  border-bottom-color: rgba(255,255,255,0.09);
+  pointer-events: auto;
+}
+.nav > * { pointer-events: auto; }
+.nav-brand {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  font-size: 22px;
+  mix-blend-mode: difference;
+  color: #fff;
+  transition: font-size .35s cubic-bezier(.2,.7,.2,1);
+}
+/* On the solid bar, drop blend mode so the wordmark is a clean, constant white */
+.nav.scrolled .nav-brand {
+  mix-blend-mode: normal;
+  color: #fff;
+  font-size: 20px;
+}
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid transparent;
+  transition: all .25s cubic-bezier(.2,.7,.2,1);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pill.ghost {
+  border-color: rgba(255,255,255,0.22);
+  color: #fff;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px);
+}
+.pill.ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+
+.pill.ghost-dark {
+  border-color: rgba(0,0,0,0.2);
+  color: #000;
+}
+.pill.ghost-dark:hover { background: rgba(0,0,0,0.06); }
+
+.pill.solid {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+.pill.solid:hover { background: #000; color: #fff; border-color: #fff; }
+
+.pill.solid-dark {
+  background: #000;
+  color: #fff;
+}
+.pill.solid-dark:hover { background: #fff; color: #000; }
+
+.pill.icon-only {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* Language toggle (ES / EN) */
+.pill.lang-toggle {
+  gap: 5px;
+  padding: 0 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.pill.lang-toggle span { transition: color .25s ease, opacity .25s ease; }
+.pill.lang-toggle .lang-sep { opacity: 0.4; font-weight: 400; }
+.pill.lang-toggle span:not(.lang-on):not(.lang-sep) { opacity: 0.45; }
+.pill.lang-toggle .lang-on { opacity: 1; font-weight: 700; }
+
+.icon-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  transition: all .3s cubic-bezier(.2,.7,.2,1);
+  cursor: pointer;
+}
+.icon-btn:hover { background: currentColor; }
+.icon-btn:hover svg { color: var(--black); }
+
+/* Menu overlay */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.menu-overlay.open { opacity: 1; pointer-events: auto; }
+.menu-link {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  font-size: clamp(32px, 5.5vw, 64px);
+  line-height: 1;
+  color: #fff;
+  transition: color .3s ease, transform .3s ease;
+  cursor: pointer;
+}
+.menu-link:hover { color: var(--n-500); transform: translateX(8px); }
+.menu-close {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+}
+.menu-meta {
+  position: absolute;
+  bottom: 32px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--n-600);
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
