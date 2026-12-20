@@ -1,4 +1,4 @@
-import { Icons } from './Icons';
+import * as Icons from './Icons';
 import { T } from '../i18n';
 
 export const MenuOverlay = ({ open, onClose, audio }) => {

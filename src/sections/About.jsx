@@ -1,7 +1,7 @@
 import { FloatingPaths } from '../components/FloatingPaths';
 import { T } from '../i18n';
 
-export function About({ audio }) {
+export function About() {
   return (
     <section className="section light" id="about">
       <div className="float-paths"><FloatingPaths position={1}/><FloatingPaths position={-1}/></div>

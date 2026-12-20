@@ -8,7 +8,7 @@ let __scrollRunning = false;
 function __scrollLoop() {
   __scrollY = window.scrollY || window.pageYOffset || 0;
   for (const fn of __scrollSubs) {
-    try { fn(__scrollY); } catch (e) { /* swallow */ }
+    try { fn(__scrollY); } catch { /* swallow */ }
   }
   requestAnimationFrame(__scrollLoop);
 }

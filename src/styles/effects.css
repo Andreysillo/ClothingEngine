@@ -53,105 +53,7 @@ body.no-cursor .tiq-cursor { display: none; }
   .tiq-cursor { display: none; }
 }
 
-/* --- Stat blocks (hero) --- */
-.stat-block {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-}
-.stat-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.stat-num {
-  font-size: clamp(28px, 3.6vw, 56px);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.stat-divider {
-  width: 76px;
-  height: 1px;
-  background: rgba(255,255,255,0.45);
-  display: inline-block;
-}
-.stat-divider-l { transform: rotate(20deg); }
-.stat-divider-r { transform: rotate(-20deg); }
-.stat-label {
-  font-size: 12px;
-  color: rgba(255,255,255,0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-}
-.stat-block.stat-right .stat-row { justify-content: flex-end; }
-.stat-block.stat-right .stat-label { text-align: right; }
-
-/* --- 3D Device --- */
-.device3d-stage {
-  perspective: 1400px;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-.device3d-inner {
-  position: relative;
-  width: 360px;
-  height: 220px;
-  transform-style: preserve-3d;
-  transform: rotateX(-8deg) rotateY(-18deg);
-  transition: transform .25s cubic-bezier(.2,.7,.2,1);
-  will-change: transform;
-}
-.device3d-face {
-  position: absolute;
-  background: linear-gradient(160deg, #0a0a0a 0%, #1a1a1a 60%, #0a0a0a 100%);
-  border: 1px solid rgba(255,255,255,0.12);
-  box-shadow:
-    0 30px 80px rgba(0,0,0,0.6),
-    inset 0 0 0 1px rgba(255,255,255,0.04);
-}
-.device3d-face.front {
-  width: 360px; height: 220px;
-  transform: translateZ(14px);
-  overflow: hidden;
-}
-.device3d-face.back {
-  width: 360px; height: 220px;
-  transform: translateZ(-14px) rotateY(180deg);
-}
-.device3d-face.top {
-  width: 360px; height: 28px;
-  transform: rotateX(90deg) translateZ(14px) translateY(-14px);
-}
-.device3d-face.bottom {
-  width: 360px; height: 28px;
-  transform: rotateX(-90deg) translateZ(14px) translateY(-14px);
-}
-.device3d-face.left {
-  width: 28px; height: 220px;
-  transform: rotateY(-90deg) translateZ(14px) translateX(-14px);
-}
-.device3d-face.right {
-  width: 28px; height: 220px;
-  left: 360px;
-  transform: rotateY(90deg) translateZ(14px) translateX(-14px);
-}
-.device3d-screen {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at center, #1a1a1a 0%, #050505 100%);
-  color: #fff;
-  font-family: 'JetBrains Mono', monospace;
-  display: flex;
-  flex-direction: column;
-}
+/* --- Panel device chrome (d3d-*, used by ElPanel) --- */
 .d3d-bar {
   display: flex;
   align-items: center;
@@ -193,8 +95,6 @@ body.no-cursor .tiq-cursor { display: none; }
 }
 .d3d-k { color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
 .d3d-v { color: #fff; letter-spacing: 0.08em; }
-.d3d-graph { margin: 8px 0 4px; height: 50px; }
-.d3d-graph svg { width: 100%; height: 100%; }
 .d3d-foot {
   display: flex;
   justify-content: space-between;
@@ -220,17 +120,6 @@ body.no-cursor .tiq-cursor { display: none; }
   animation: blip 1.4s ease-in-out infinite;
 }
 .d3d-meta { font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; }
-
-.device3d-floor {
-  position: absolute;
-  bottom: 14%;
-  width: 360px;
-  height: 30px;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,0.18) 0%, transparent 70%);
-  transform: rotateX(80deg) translateY(40px);
-  filter: blur(6px);
-  pointer-events: none;
-}
 
 /* --- Tilt3D --- */
 .tilt3d {

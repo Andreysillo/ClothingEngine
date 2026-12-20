@@ -1,4 +1,4 @@
-import { Icons } from '../components/Icons';
+import * as Icons from '../components/Icons';
 import { FloatingPaths } from '../components/FloatingPaths';
 import { Tilt3D } from '../components/effects/Tilt3D';
 import { T } from '../i18n';

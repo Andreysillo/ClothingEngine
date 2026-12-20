@@ -1,4 +1,4 @@
-import { Icons } from '../components/Icons';
+import * as Icons from '../components/Icons';
 import { LiquidBlobs } from '../components/effects/LiquidBlobs';
 import { Magnetic } from '../components/effects/Magnetic';
 import { Parallax } from '../components/scroll/Parallax';

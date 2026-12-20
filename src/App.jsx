@@ -26,7 +26,7 @@ export default function App() {
   // T() call in the children below reads the current language this pass.
   const [lang, setLang] = useState(() => {
     try { return localStorage.getItem('tiq-lang') === 'en' ? 'en' : 'es'; }
-    catch (e) { return 'es'; }
+    catch { return 'es'; }
   });
   setI18nLang(lang);
   const toggleLang = () => {
@@ -35,14 +35,10 @@ export default function App() {
   };
   useEffect(() => {
     document.documentElement.lang = lang;
-    try { localStorage.setItem('tiq-lang', lang); } catch (e) {}
+    try { localStorage.setItem('tiq-lang', lang); } catch {}
   }, [lang]);
 
   // Apply settings
-  useEffect(() => {
-    document.documentElement.style.setProperty('--display-weight', t.displayWeight);
-  }, [t.displayWeight]);
-
   useEffect(() => {
     document.body.classList.toggle('no-fp', !t.showFloatingPaths);
     document.body.classList.toggle('no-cursor', !t.customCursor);
@@ -84,7 +80,7 @@ export default function App() {
 
       <Why audio={audio}/>
 
-      <ElPanel audio={audio}/>
+      <ElPanel/>
 
       <Process audio={audio}/>
 
@@ -92,7 +88,7 @@ export default function App() {
                items={['Todo en uno','Sistema nativo','Alta seguridad','Para tiendas de ropa','Tu problema nuestro problema','Clothing Engine.']}/>
 
       <Curtain>
-        <About audio={audio}/>
+        <About/>
       </Curtain>
 
       <Contact audio={audio}/>

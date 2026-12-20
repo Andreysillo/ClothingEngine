@@ -2,7 +2,7 @@ import { Tilt3D } from '../components/effects/Tilt3D';
 import { Scrollytell } from '../components/scroll/Scrollytell';
 import { T } from '../i18n';
 
-/* ===== EL PANEL — Scrollytell with Device3D + state changes ===== */
+/* ===== EL PANEL — Scrollytell with PanelDevice + state changes ===== */
 const PANEL_STATES = [
   { key: 'inventory', title: 'Inventario que respira', desc: 'Stock por talla y color. Códigos visuales. Bajo stock con alerta inmediata. Tu equipo nunca vende lo que ya no existe.', metrics: [['/sku', '1,284'], ['/bajo_stock', '12'], ['/agotado', '003']] },
   { key: 'drops', title: 'Drops con cuenta regresiva', desc: 'Lanzamientos programados al segundo. Stock liberado a la hora exacta. Cero F5, cero clientes furiosos en Instagram.', metrics: [['/proximos', '02'], ['/eta', '14h:23m'], ['/notify', '+412']] },
@@ -11,7 +11,7 @@ const PANEL_STATES = [
   { key: 'vip', title: 'Vista VIP', desc: 'Códigos privados, drops cerrados, acceso anticipado para clientes recurrentes. Una capa premium dentro del mismo sistema.', metrics: [['/vip_clientes', '186'], ['/acceso', 'ANTICIPADO'], ['/conv', '11.4%']] },
 ];
 
-function PanelDevice({ active, audio }) {
+function PanelDevice({ active }) {
   const state = PANEL_STATES[active] || PANEL_STATES[0];
   return (
     <div className="panel-device-wrap">
@@ -66,7 +66,7 @@ function PanelDevice({ active, audio }) {
   );
 }
 
-export function ElPanel({ audio }) {
+export function ElPanel() {
   return (
     <section className="section dark" style={{ padding: '40px 32px 0', overflow: 'visible' }}>
       <div className="container">
@@ -81,13 +81,13 @@ export function ElPanel({ audio }) {
         side="left"
         stepHeight={70}
         steps={PANEL_STATES.map((s, i) => (
-          <div>
+          <div key={s.key}>
             <div className="step-num">/0{i+1} — {s.key}</div>
             <h3>{T(s.title)}</h3>
             <p>{T(s.desc)}</p>
           </div>
         ))}
-        render={({ active }) => <PanelDevice active={active} audio={audio}/>}
+        render={({ active }) => <PanelDevice active={active}/>}
       />
     </section>
   );

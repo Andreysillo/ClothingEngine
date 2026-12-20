@@ -8,9 +8,6 @@ html { scroll-behavior: smooth; }
 /* Parallax (transform applied via JS) */
 .parallax { will-change: transform; }
 
-/* Scroll zoom */
-.scroll-zoom { transform-origin: center; will-change: transform, opacity; }
-
 /* --- Horizontal scroll trigger --- */
 .hscroll-wrap {
   position: relative;

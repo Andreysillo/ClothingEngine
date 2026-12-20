@@ -1,4 +1,4 @@
-import { Icons } from '../components/Icons';
+import * as Icons from '../components/Icons';
 import { T } from '../i18n';
 
 export function Contact({ audio }) {

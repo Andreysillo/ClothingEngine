@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Icons } from '../components/Icons';
+import * as Icons from '../components/Icons';
 import { Magnetic } from '../components/effects/Magnetic';
 import { T } from '../i18n';
 

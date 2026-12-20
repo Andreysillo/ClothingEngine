@@ -4,7 +4,6 @@
 
 let __TIQ_LANG = 'es';
 export function setI18nLang(l) { __TIQ_LANG = (l === 'en') ? 'en' : 'es'; }
-export function getLang() { return __TIQ_LANG; }
 
 const TIQ_EN = {
   /* ===== Nav / Menu ===== */
