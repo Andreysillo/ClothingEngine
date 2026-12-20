@@ -1,6 +1,11 @@
 import { FloatingPaths } from '../components/FloatingPaths';
 import { T } from '../i18n';
 
+const FOUNDERS = [
+  { initials: 'AJ', name: 'Andrey Jiménez', lines: ['Ingeniería en Computación', 'Tecnológico de Costa Rica'] },
+  { initials: 'MC', name: 'Marcelo Calderón', lines: ['Ingeniería en Sistemas', 'Dueño de Abstract Vintage'] },
+];
+
 export function About() {
   return (
     <section className="section light" id="about">
@@ -11,7 +16,6 @@ export function About() {
           <div className="section-tag"><span className="section-tag-num">04</span> {T('NOSOTROS')}</div>
           <h2 className="section-title smaller">
             {T('No somos corporativos.')}
-            <span className="float-pill" style={{ transform: 'rotate(2deg)', right: '6%', top: '-18px' }}>{T('dos personas*')}</span>
           </h2>
         </div>
 
@@ -27,24 +31,17 @@ export function About() {
             </p>
           </div>
 
-          <div className="about-cards">
-            <div className="about-card">
-              <div className="about-card-id">001 / DEV</div>
-              <div className="about-card-symbol">{'{ }'}</div>
-              <div className="about-card-meta">
-                <span className="about-card-name">{T('Ingeniería')}</span>
-                <span className="about-card-role">TEC University</span>
-              </div>
-            </div>
-            <div className="about-card offset">
-              <div className="about-card-id">002 / RETAIL</div>
-              <div className="about-card-symbol">◈</div>
-              <div className="about-card-meta">
-                <span className="about-card-name">Abstract</span>
-                <span className="about-card-role">Fashion Retail</span>
-              </div>
-            </div>
-          </div>
+          <ul className="about-cards">
+            {FOUNDERS.map((f, i) => (
+              <li key={f.name} className={`about-card${i ? ' offset' : ''}`}>
+                <span className="about-card-symbol" aria-hidden="true">{f.initials}</span>
+                <span className="about-card-meta">
+                  <span className="about-card-name">{f.name}</span>
+                  {f.lines.map((l) => <span key={l} className="about-card-role">{T(l)}</span>)}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

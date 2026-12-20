@@ -69,7 +69,6 @@ export function Process({ audio }) {
           <div className="section-tag"><span className="section-tag-num">03</span> {T('PROCESO — CÓMO TRABAJAMOS')}</div>
           <h2 className="section-title smaller">
             {T('Cómo trabajamos.')}
-            <span className="float-pill" style={{ transform: 'rotate(-2deg)', right: '6%', top: '-18px' }}>{T('metodología orgánica*')}</span>
           </h2>
           <p className="section-subtitle">
             {T('Sin sprints rígidos ni rituales. Tres momentos, ritmo orgánico, decisiones tomadas en llamada — no en tickets.')}

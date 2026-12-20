@@ -17,12 +17,6 @@ export function Hero({ audio }) {
       <div className="hero-noise"/>
       <div className="hero-vignette"/>
 
-      <div className="hero-top">
-        <div className="hero-meta">
-          <span className="blip">{T('Hecho en Costa Rica')}</span>
-        </div>
-      </div>
-
       {/* Staggered hero words — parallax at different speeds */}
       <h1 className="sr-only">
         Clothing Engine — {T('Páginas web y sistemas de inventario para tiendas de ropa de segunda mano.')}
@@ -39,10 +33,6 @@ export function Hero({ audio }) {
         <Parallax speed={0.25} className="hero-word-wrap"
                   style={{ position: 'absolute', right: '4%', top: '62%' }}>
           <div className="hero-word w3" aria-hidden="true">engine<span className="hero-word-dot">.</span></div>
-        </Parallax>
-
-        <Parallax speed={0.6} style={{ position: 'absolute', top: '22%', left: '32%', zIndex: 5 }}>
-          <div className="hero-pill-float">{T('dev nativo*')}</div>
         </Parallax>
 
         {/* description — tucked under the navbar, top right */}

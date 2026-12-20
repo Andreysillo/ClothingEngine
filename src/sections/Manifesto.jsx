@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react';
 import * as Icons from '../components/Icons';
-import { Magnetic } from '../components/effects/Magnetic';
 import { subscribeScroll } from '../lib/scroll';
 import { HorizontalScroll } from '../components/scroll/HorizontalScroll';
 import { T } from '../i18n';
 
 /* ===== MANIFESTO — horizontal pinned scroll showcase ===== */
-export function Manifesto({ audio }) {
+export function Manifesto() {
   const slides = [
     {
       num: '/M.01',
@@ -69,11 +68,11 @@ export function Manifesto({ audio }) {
   return (
     <div ref={wrapRef}>
       <HorizontalScroll extraVh={0}>
-        <div className="hscroll-slide" style={{ width: '50vw' }}>
+        <div className="hscroll-slide manifesto-intro">
           <div className="hscroll-slide-num">{T('SECCIÓN /MANIFESTO')}</div>
           <div>
             <div className="hscroll-slide-num" style={{ marginBottom: 18 }}>{T('CUATRO COSAS QUE NO NEGOCIAMOS')}</div>
-            <h2 className="hscroll-slide-title" style={{ fontSize: 'clamp(48px, 7vw, 110px)' }}>
+            <h2 className="hscroll-slide-title" style={{ fontSize: 'clamp(48px, 5vw, 88px)' }}>
               {T('Cómo')}
               <br/>{T('pensamos.')}
             </h2>
@@ -85,7 +84,7 @@ export function Manifesto({ audio }) {
         </div>
 
         {slides.map((s) => (
-          <div key={s.num} className={`hscroll-slide${s.alt ? ' alt' : ''}`}>
+          <div key={s.num} className={`hscroll-slide manifesto-slide${s.alt ? ' alt' : ''}`}>
             <div className="flex between center">
               <div className="hscroll-slide-num">{s.num}</div>
               <div className="hscroll-slide-num">{T(s.meta)}</div>
@@ -98,24 +97,6 @@ export function Manifesto({ audio }) {
             <div className="hscroll-slide-side">{T(s.side)}</div>
           </div>
         ))}
-
-        <div className="hscroll-slide" style={{ width: '60vw', justifyContent: 'center', alignItems: 'flex-start' }}>
-          <div className="hscroll-slide-num">{T('FIN /MANIFESTO')}</div>
-          <h3 className="hscroll-slide-title">{T('¿Te suena?')}</h3>
-          <Magnetic strength={0.06}>
-            <div className="cta-cluster" style={{ alignSelf: 'flex-start', marginTop: 32 }}>
-              <a href="#contact" className="icon-btn"
-                 onMouseEnter={audio.hover} onClick={audio.click} tabIndex={-1} aria-hidden="true"
-                 style={{ borderColor: '#fff', color: '#fff' }}>
-                <Icons.ArrowR size={18}/>
-              </a>
-              <a href="#contact" className="pill solid"
-                 onMouseEnter={audio.hover} onClick={audio.click}>
-                {T('HABLEMOS')} <Icons.ArrowDR size={12}/>
-              </a>
-            </div>
-          </Magnetic>
-        </div>
       </HorizontalScroll>
 
       <div style={{ position: 'sticky', bottom: 24, height: 0, zIndex: 4 }}>

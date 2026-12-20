@@ -11,7 +11,6 @@ import { Curtain } from './components/scroll/Curtain';
 import { Hero } from './sections/Hero';
 import { Manifesto } from './sections/Manifesto';
 import { Services } from './sections/Services';
-import { Why } from './sections/Why';
 import { ElPanel } from './sections/ElPanel';
 import { Process } from './sections/Process';
 import { About } from './sections/About';
@@ -79,13 +78,11 @@ export default function App() {
 
       <Values/>
 
-      <Manifesto audio={audio}/>
+      <Manifesto/>
 
       <Curtain>
         <Services audio={audio}/>
       </Curtain>
-
-      <Why audio={audio}/>
 
       <ElPanel/>
 

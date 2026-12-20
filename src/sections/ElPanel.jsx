@@ -1,66 +1,142 @@
-import { Tilt3D } from '../components/effects/Tilt3D';
 import { Scrollytell } from '../components/scroll/Scrollytell';
-import { T } from '../i18n';
+import { prefersReducedMotion } from '../lib/scroll';
+import { T, Tdata } from '../i18n';
 
-/* ===== EL PANEL — Scrollytell with PanelDevice + state changes ===== */
-const PANEL_STATES = [
-  { key: 'inventory', title: 'Inventario que respira', desc: 'Stock por talla y color. Códigos visuales. Bajo stock con alerta inmediata. Tu equipo nunca vende lo que ya no existe.', metrics: [['/sku', '1,284'], ['/bajo_stock', '12'], ['/agotado', '003']] },
-  { key: 'drops', title: 'Drops con cuenta regresiva', desc: 'Lanzamientos programados al segundo. Stock liberado a la hora exacta. Cero F5, cero clientes furiosos en Instagram.', metrics: [['/proximos', '02'], ['/eta', '14h:23m'], ['/notify', '+412']] },
-  { key: 'analytics', title: 'Analytics que dicen algo', desc: 'No 50 gráficas. Solo las cuatro métricas que mueven decisiones: qué se vende, qué no, en qué talla, en qué color.', metrics: [['/conversion', '4.82%'], ['/aov', '$248k'], ['/return_rate', '7.1%']] },
-  { key: 'reverse', title: 'Devoluciones integradas', desc: 'El cliente pide el cambio desde el panel. Tu inventario se actualiza solo. Cero correos, cero spreadsheets en paralelo.', metrics: [['/cambios', '+34'], ['/procesados', '31'], ['/sla', '< 48h']] },
-  { key: 'vip', title: 'Vista VIP', desc: 'Códigos privados, drops cerrados, acceso anticipado para clientes recurrentes. Una capa premium dentro del mismo sistema.', metrics: [['/vip_clientes', '186'], ['/acceso', 'ANTICIPADO'], ['/conv', '11.4%']] },
+/* ===== EL PANEL — scrollytell: a sample admin panel that changes view per step ===== */
+// Sample data only: the mock is labeled "DEMO · DATOS DE EJEMPLO".
+const STATES = [
+  {
+    key: 'inventory', nav: 'Inventario',
+    title: 'Inventario que respira',
+    desc: 'Cada prenda es única: talla, estado y precio en una sola fila. Cuando se vende, se marca y desaparece de la tienda. Nadie vende lo que ya no existe.',
+    metrics: [['Prendas', '1.284'], ['Vendidas hoy', '9'], ['Reservadas', '3']],
+    head: ['Prenda', 'Talla · estado', 'Precio'],
+    rows: [
+      ['Chaqueta denim vintage', 'M · 9/10', '₡18.000', 'Disponible'],
+      ['Vestido floral 90s', 'S · 8/10', '₡12.500', 'Vendida'],
+      ['Sudadera universitaria', 'L · 9/10', '₡15.000', 'Disponible'],
+      ['Camisa de lino', 'M · 7/10', '₡8.000', 'Reservada'],
+    ],
+  },
+  {
+    key: 'drops', nav: 'Drops',
+    title: 'Drops con cuenta regresiva',
+    desc: 'Programas el lanzamiento y las piezas se publican a la hora exacta. Tus clientes llegan avisados, sin refrescar la página.',
+    metrics: [['Próximo drop', '14h 23m'], ['Piezas', '24'], ['Avisos', '+412']],
+    head: ['Drop', 'Fecha', 'Piezas'],
+    rows: [
+      ['Drop invierno', 'Sáb · 10:00', '24', 'Programado'],
+      ['Drop Y2K', 'Sáb · 17:00', '18', 'Programado'],
+      ['Drop denim', 'Por definir', '30', 'Borrador'],
+    ],
+  },
+  {
+    key: 'analytics', nav: 'Ventas',
+    title: 'Ventas que dicen algo',
+    desc: 'Pocas métricas, las que mueven decisiones: qué se vende, qué no, en qué talla y a qué precio.',
+    metrics: [['Ventas del mes', '₡1,2 M'], ['Ticket promedio', '₡14.200'], ['Talla top', 'M']],
+    chart: [32, 41, 28, 55, 47, 62, 58, 71, 49, 66, 80, 74],
+  },
+  {
+    key: 'reverse', nav: 'Cambios',
+    title: 'Cambios y devoluciones',
+    desc: 'El cambio de talla queda registrado y el inventario se ajusta solo. Sin correos sueltos ni hojas de cálculo en paralelo.',
+    metrics: [['Solicitudes', '34'], ['Resueltas', '31'], ['Tiempo medio', '< 48 h']],
+    head: ['Pedido', 'Cambio', 'Prenda'],
+    rows: [
+      ['#1042', 'S → M', 'Vestido floral 90s', 'Aprobado'],
+      ['#1039', 'Devolución', 'Camisa de lino', 'Pendiente'],
+      ['#1031', 'L → XL', 'Sudadera universitaria', 'Aprobado'],
+    ],
+  },
+  {
+    key: 'vip', nav: 'Clientes VIP',
+    title: 'Clientes VIP',
+    desc: 'Códigos privados y acceso anticipado a los drops para tus clientes de siempre, dentro del mismo sistema.',
+    metrics: [['Clientes VIP', '186'], ['Acceso', '1 h antes'], ['Compras VIP', '38%']],
+    head: ['Cliente', 'Código', 'Compras'],
+    rows: [
+      ['María R.', 'MARIA10', '6', 'Activo'],
+      ['Daniel C.', 'DANI-VIP', '4', 'Activo'],
+      ['Sofía M.', 'SOFI15', '2', 'Invitada'],
+    ],
+  },
 ];
 
-function PanelDevice({ active }) {
-  const state = PANEL_STATES[active] || PANEL_STATES[0];
-  return (
-    <div className="panel-device-wrap">
-      <Tilt3D max={6} scale={1.0}>
-        <div className="panel-device">
-          <div className="d3d-bar">
-            <span className="d3d-dot"/><span className="d3d-dot"/><span className="d3d-dot"/>
-            <span className="d3d-bar-title">CE // {state.key.toUpperCase()}</span>
-            <span className="d3d-bar-meta">{T('DEMO · DATOS DE EJEMPLO')}</span>
-          </div>
-          <div className="d3d-body" style={{ padding: 24, gap: 12, fontSize: 12 }}>
-            <div className="panel-state-key">{state.key}</div>
-            <div className="panel-state-title">{T(state.title)}</div>
+// Muted statuses: sold / pending / draft read as "done or not live".
+const DIM = new Set(['Vendida', 'Borrador', 'Pendiente', 'Invitada']);
 
-            {state.metrics.map(([k, v]) => (
-              <div key={k} className="d3d-row" style={{ fontSize: 12 }}>
-                <span className="d3d-k">{k}</span>
-                <span className="d3d-v" style={{ fontWeight: 700 }}>{v}</span>
+// Scroll the page to the middle of step i, so the sidebar acts as real navigation.
+function goToStep(i) {
+  const el = document.querySelector('.panel-scrolly');
+  if (!el) return;
+  const total = el.offsetHeight - window.innerHeight;
+  const top = el.getBoundingClientRect().top + window.scrollY + total * ((i + 0.5) / STATES.length);
+  window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
+function PanelDevice({ active }) {
+  const s = STATES[active] || STATES[0];
+  const max = s.chart ? Math.max(...s.chart) : 1;
+  return (
+    <div className="pd" aria-label={T('Ejemplo del panel admin')} role="group">
+      <div className="pd-bar">
+        <span className="pd-dots" aria-hidden="true"><i/><i/><i/></span>
+        <span className="pd-url">{T('panel.tutienda.com')}</span>
+        <span className="pd-demo">{T('DEMO · DATOS DE EJEMPLO')}</span>
+      </div>
+
+      <div className="pd-body">
+        <nav className="pd-nav" aria-label={T('Vistas del panel')}>
+          {STATES.map((st, i) => (
+            <button type="button" key={st.key} className="pd-nav-item"
+                    aria-current={active === i ? 'true' : undefined}
+                    onClick={() => goToStep(i)}>
+              {T(st.nav)}
+            </button>
+          ))}
+        </nav>
+
+        <div className="pd-main" key={s.key}>
+          <div className="pd-head">
+            <span className="pd-title">{T(s.nav)}</span>
+            <span className="pd-live">{T('En vivo')}</span>
+          </div>
+
+          <dl className="pd-metrics">
+            {s.metrics.map(([k, v]) => (
+              <div key={k} className="pd-metric">
+                <dt>{T(k)}</dt>
+                <dd>{Tdata(v)}</dd>
               </div>
             ))}
+          </dl>
 
-            <div className="panel-state-graph">
-              <svg viewBox="0 0 300 80" preserveAspectRatio="none">
-                {[...Array(20)].map((_, i) => {
-                  const x = i * 15;
-                  const seed = (i * 7 + active * 13) % 60;
-                  const h = 20 + seed;
-                  return (
-                    <rect key={i} x={x + 2} y={80 - h} width="11" height={h}
-                          fill={i % 3 === active % 3 ? '#fff' : 'rgba(255,255,255,0.25)'}/>
-                  );
-                })}
-              </svg>
+          {s.chart ? (
+            <div className="pd-chart" aria-hidden="true">
+              {s.chart.map((v, i) => (
+                <span key={i} style={{ '--h': `${(v / max) * 100}%` }}
+                      className={i === s.chart.length - 2 ? 'hi' : undefined}/>
+              ))}
             </div>
-
-            <div className="d3d-foot">
-              <span className="d3d-pill">{T('EN VIVO')}</span>
-              <span className="d3d-meta">ce.cloud — {30 + active * 4}ms</span>
-            </div>
-          </div>
+          ) : (
+            <table className="pd-table">
+              <thead>
+                <tr>{s.head.map((h) => <th key={h}>{T(h)}</th>)}<th><span className="sr-only">{T('Estado')}</span></th></tr>
+              </thead>
+              <tbody>
+                {s.rows.map(([a, b, c, status]) => (
+                  <tr key={a + b}>
+                    <td>{Tdata(a)}</td>
+                    <td>{Tdata(b)}</td>
+                    <td>{Tdata(c)}</td>
+                    <td><span className={`pd-status${DIM.has(status) ? ' dim' : ''}`}>{T(status)}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </div>
-      </Tilt3D>
-
-      <div className="panel-state-tabs">
-        {PANEL_STATES.map((s, i) => (
-          <span key={s.key} className={`panel-state-tab${active === i ? ' active' : ''}`}>
-            {String(i+1).padStart(2,'0')}
-          </span>
-        ))}
       </div>
     </div>
   );
@@ -68,21 +144,22 @@ function PanelDevice({ active }) {
 
 export function ElPanel() {
   return (
-    <section className="section dark" style={{ padding: '40px 32px 0', overflow: 'visible' }}>
+    <section className="section dark panel-section" id="panel">
       <div className="container">
         <div className="section-header">
-          <div className="section-tag"><span className="section-tag-num">/X</span> {T('EL PANEL — DESLIZA PARA EXPLORAR')}</div>
-          <h2 className="section-title smaller">{T('El panel admin.')}<span className="float-pill" style={{ transform: 'rotate(2deg)', right: '6%', top: '-18px' }}>scrollytelling*</span></h2>
-          <p className="section-subtitle">{T('Cinco estados, una sola interfaz. Desliza para ver cómo se siente operar tu tienda desde adentro.')}</p>
+          <div className="section-tag"><span className="section-tag-num">02</span> {T('EL PANEL ADMIN')}</div>
+          <h2 className="section-title smaller">{T('Tu tienda, desde adentro.')}</h2>
+          <p className="section-subtitle">{T('Así se ve un panel hecho para segunda mano. Baja para recorrer cinco vistas.')}</p>
         </div>
       </div>
 
       <Scrollytell
+        className="panel-scrolly"
         side="left"
-        stepHeight={70}
-        steps={PANEL_STATES.map((s, i) => (
+        stepHeight={56}
+        steps={STATES.map((s, i) => (
           <div key={s.key}>
-            <div className="step-num">/0{i+1} — {s.key}</div>
+            <div className="step-num">{String(i + 1).padStart(2, '0')} / {String(STATES.length).padStart(2, '0')}</div>
             <h3>{T(s.title)}</h3>
             <p>{T(s.desc)}</p>
           </div>

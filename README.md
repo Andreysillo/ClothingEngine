@@ -26,7 +26,7 @@ src/
   components/              Piezas reutilizables: Icons, Nav, MenuOverlay, Marquee, FloatingPaths
     effects/               CustomCursor, LiquidBlobs, Magnetic, Tilt3D, SvgDefs…
     scroll/                Parallax, HorizontalScroll, Scrollytell, Curtain…
-  sections/                Una sección de la página por archivo (Hero, Services, Why…)
+  sections/                Una sección de la página por archivo (Hero, Values, Services, ElPanel, Faq…)
   styles/                  CSS global partido por zona; index.css define el orden
 ```
 

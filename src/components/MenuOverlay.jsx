@@ -4,7 +4,6 @@ import { T } from '../i18n';
 export const MenuOverlay = ({ open, onClose, audio }) => {
   const links = [
     { label: 'Servicios', href: '#services' },
-    { label: '¿Por qué Clothing Engine?', href: '#why' },
     { label: 'Proceso', href: '#process' },
     { label: 'Nosotros', href: '#about' },
     { label: 'Preguntas', href: '#faq' },

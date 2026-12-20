@@ -85,6 +85,19 @@ html { scroll-behavior: smooth; }
   top: 56px;
 }
 
+/* Manifesto: narrower slides on wide screens so the pin lasts ~2.5 screens, not 5. */
+@media (min-width: 900px) {
+  .manifesto-intro { width: 38vw; }
+  .manifesto-slide { width: 50vw; height: 64vh; }
+  .manifesto-slide .hscroll-slide-title { font-size: clamp(44px, 4.4vw, 76px); }
+}
+
+/* Phones: long words like INTERMEDIARIOS must fit an 84vw slide. */
+@media (max-width: 600px) {
+  .hscroll-slide { padding: 32px 24px; }
+  .hscroll-slide-title { font-size: 8.6vw !important; }
+}
+
 /* Progress bar at bottom of pin */
 .hscroll-progress {
   position: absolute;

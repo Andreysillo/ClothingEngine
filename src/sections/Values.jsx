@@ -19,18 +19,17 @@ const Screens = () => (
   </svg>
 );
 
-const Globe = () => (
+const Chat = () => (
   <svg viewBox="0 0 48 48" aria-hidden="true">
-    <circle {...line} cx="24" cy="24" r="16"/>
-    <path {...line} d="M8 24h32"/>
-    <path {...line} d="M24 8c-5 4.4-7.5 9.7-7.5 16S19 35.6 24 40c5-4.4 7.5-9.7 7.5-16S29 12.4 24 8Z"/>
+    <path {...line} d="M8 12a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H18l-7 6v-6a3 3 0 0 1-3-3V12Z"/>
+    <path {...line} d="M34 17h3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3v5l-6-5h-9a3 3 0 0 1-3-3v-1"/>
   </svg>
 );
 
 const VALUES = [
   { Icon: Hanger,  lines: ['Para ropa de', 'segunda mano'] },
   { Icon: Screens, lines: ['Landing, panel', 'o ambos'] },
-  { Icon: Globe,   lines: ['Hecho en', 'Costa Rica'] },
+  { Icon: Chat,    lines: ['Hablas con', 'quien programa'] },
 ];
 
 export function Values() {

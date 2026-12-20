@@ -30,7 +30,6 @@ export function Services({ audio }) {
           <div className="section-tag"><span className="section-tag-num">01</span> {T('SERVICIOS — LO QUE HACEMOS')}</div>
           <h2 className="section-title smaller">
             {T('Lo que construimos')}
-            <span className="float-pill" style={{ transform: 'rotate(3deg)', right: '8%', top: '-22px' }}>{T('nativo*')}</span>
           </h2>
           <p className="section-subtitle" style={{ color: 'var(--n-500)' }}>
             {T('Dos productos. Sin plantillas, sin plugins inflados. Código propio para que tu tienda no dependa de nadie.')}
