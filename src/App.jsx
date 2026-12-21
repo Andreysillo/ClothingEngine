@@ -16,6 +16,7 @@ import { Process } from './sections/Process';
 import { About } from './sections/About';
 import { Contact } from './sections/Contact';
 import { Values } from './sections/Values';
+import { BeforeAfter } from './sections/BeforeAfter';
 import { Faq } from './sections/Faq';
 import { prefersReducedMotion } from './lib/scroll';
 
@@ -77,6 +78,8 @@ export default function App() {
                items={['No plugins','No plantillas','Solo código puro','Nativo','Seguro','Para segunda mano']}/>
 
       <Values/>
+
+      <BeforeAfter/>
 
       <Manifesto/>
 
