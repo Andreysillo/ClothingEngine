@@ -3,7 +3,7 @@ import { Tilt3D } from '../components/effects/Tilt3D';
 import { T } from '../i18n';
 
 /* ===== SERVICES ===== */
-export function Services({ audio }) {
+export function Services() {
   const cards = [
     {
       num: '01',
@@ -33,7 +33,7 @@ export function Services({ audio }) {
         <div className="services-grid">
           {cards.map((c) => (
             <Tilt3D key={c.num} max={6} scale={1.01}>
-              <article className="service-card" onMouseEnter={audio.hover}>
+              <article className="service-card">
                 <h3 className="service-title">{T(c.title)}</h3>
                 <p className="service-desc">{T(c.desc)}</p>
                 <div className="service-card-foot">
@@ -46,7 +46,7 @@ export function Services({ audio }) {
 
         <p className="services-both">
           {T('¿Las dos? También. Lo definimos juntos en la reunión.')}{' '}
-          <a href="#contact" onMouseEnter={audio.hover} onClick={audio.click}>{T('Agendar reunión gratis')} <Icons.ArrowDR size={12}/></a>
+          <a href="#contact">{T('Agendar reunión gratis')} <Icons.ArrowDR size={12}/></a>
         </p>
       </div>
     </section>

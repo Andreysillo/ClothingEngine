@@ -13,16 +13,6 @@ const TIQ_EN = {
   'Proceso': 'Process',
   'Nosotros': 'About',
 
-  /* ===== Hero ===== */
-  'somos': 'we are',
-
-  /* ===== Marquees ===== */
-  'No plugins': 'No plugins',
-  'No plantillas': 'No templates',
-  'Solo código puro': 'Pure code only',
-  'Nativo': 'Native',
-  'Seguro': 'Secure',
-
   /* ===== Manifesto ===== */
   'Cómo': 'How we',
   'pensamos': 'think',
@@ -64,7 +54,8 @@ const TIQ_EN = {
   'Drops con cuenta regresiva': 'Drops with a countdown',
 
   /* ===== About ===== */
-  'No somos corporativos': 'We\'re not corporate',
+  'Sobre nosotros': 'About us',
+  'y cada tienda, una página que la venda.': 'and every store, a page that sells it.',
 
   /* ===== Contact ===== */
   'Hagámoslo': "Let's make it",
@@ -77,8 +68,6 @@ const TIQ_EN = {
   "tú eliges qué necesitas.": "you choose what you need.",
   "AGENDAR REUNIÓN GRATIS": "BOOK A FREE MEETING",
   "Agendar reunión gratis": "Book a free meeting",
-  "Ver servicios": "See services",
-  "Para segunda mano": "For second-hand",
   "Cada prenda": "Every garment",
   "merece una": "deserves a",
   'segunda vida': 'second life',
@@ -115,6 +104,10 @@ const TIQ_EN = {
   "Hola, quiero agendar una reunión gratis para mi tienda.": "Hi, I'd like to book a free meeting for my store.",
   "Agenda una reunión gratis: conversamos sobre tu tienda y te decimos qué haríamos y cuánto costaría.": "Book a free meeting: we talk about your store and tell you what we'd build and what it would cost.",
   'Saltar al contenido': 'Skip to content',
+  'Agendar reunión': 'Book a meeting',
+  'Gratis · respondemos en menos de 24 h': 'Free · we reply in under 24 h',
+  'Inicio': 'Home',
+  'Cerrar': 'Close',
   /* ===== Before / after ===== */
   'Del DM a tu tienda': 'From DMs to your store',
   'Arrastra la línea para comparar. Lo que hoy te preguntan uno por uno, en tu tienda ya está a la vista: precio, talla y si sigue disponible.': 'Drag the line to compare. What customers ask you one by one today is already in plain view in your store: price, size and whether it is still available.',
@@ -122,10 +115,10 @@ const TIQ_EN = {
   '23 sin leer': '23 unread',
   'tutienda.com': 'yourstore.com',
   'Con tu tienda en línea': 'With your online store',
-  'Hola, ¿precio de la chaqueta denim?': 'Hi, how much is the denim jacket?',
-  '¿Todavía tiene el vestido floral?': 'Do you still have the floral dress?',
-  '¿La sudadera la tiene en L?': 'Is the sweatshirt available in L?',
-  '¿Me aparta la camisa de lino?': 'Can you hold the linen shirt for me?',
+  'eso esoo, a cuanto la detroit?': 'yesss, how much for the detroit?',
+  'todavia tienes aquel vestido verde?': 'do you still have that green dress?',
+  'de por casualidad la sudadera es L?': 'any chance the hoodie is an L?',
+  'me puede apartar esa chema de los 90s?': 'can you hold that 90s shirt for me?',
   'Comparar antes y después': 'Compare before and after',
   'Ejemplo con datos inventados.': 'Example with made-up data.',
   /* ===== Panel demo, founders, values ===== */
@@ -156,10 +149,10 @@ const TIQ_EN = {
   "Talla · estado": "Size · condition",
   "Precio": "Price",
   "Estado": "Status",
-  "Chaqueta denim vintage": "Vintage denim jacket",
-  "Vestido floral 90s": "90s floral dress",
+  "Chaqueta Detroit": "Detroit jacket",
+  "Vestido verde": "Green dress",
   "Sudadera universitaria": "College sweatshirt",
-  "Camisa de lino": "Linen shirt",
+  "Camisa 90s": "90s shirt",
   "Disponible": "Available",
   "Vendida": "Sold",
   "Reservada": "On hold",

@@ -1,24 +1,27 @@
-/* ===== VALUES — big light statement + three line icons ===== */
+/* ===== VALUES — white statement (the hero window grows into it) + three line icons ===== */
 .values {
   position: relative;
-  background: #161616;
-  color: #fff;
+  background: #fff;
+  color: #000;
   padding: clamp(72px, 10vw, 160px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 112px);
   display: grid;
   gap: clamp(64px, 9vw, 144px);
 }
 
+.values-head { justify-self: end; display: grid; justify-items: end; gap: 20px; }
 .values-title {
-  justify-self: end;
+  position: relative;
   text-align: right;
   font-size: clamp(44px, 8.4vw, 136px);
-  font-weight: 300;
+  font-weight: 900;   /* same weight and tracking as the other section titles */
   text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: 0.92;
+  letter-spacing: -0.025em;
+  line-height: 0.88;
 }
 .values-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
 .values-line > span { display: inline-block; }
+.values-star { position: absolute; top: -0.12em; right: -0.42em; font-size: 0.6em; }
+.values-note { font-size: clamp(15px, 1.25vw, 19px); font-weight: 500; color: var(--n-600); }
 
 .values-list {
   list-style: none;

@@ -1,6 +1,8 @@
 /* ===== HERO ===== */
 /* The section is taller than the screen; .hero-pin sticks while the extra
-   height is scrolled, and Hero.jsx turns that scroll into --p (0 to 1). */
+   height is scrolled, and Hero.jsx turns that scroll into --p (0 to 1).
+   Layout after unanim.studio: full-bleed photo, two short lines in the middle,
+   the wordmark across the bottom. The contact card lives in the nav. */
 .hero {
   --p: 0; --fade: 0; --logo: 0;
   position: relative;
@@ -11,118 +13,90 @@
   position: sticky;
   top: 0;
   height: 100vh;
-  min-height: 620px;
+  min-height: 560px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
-/* Stage holds offset words + desc. margin-top clears the fixed nav. */
-.hero-stage {
-  position: relative;
-  margin-top: 116px;
-  flex: 1;
-  z-index: 4;
+/* Darkened so white text reads anywhere on it; a slow zoom while the circle grows. */
+.hero-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5);
+  scale: calc(1 + var(--p) * 0.08);
+  animation: heroPhotoIn 1.2s cubic-bezier(.2,.7,.2,1) backwards;
 }
-.hero-word {
-  display: block;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  font-size: clamp(80px, 14vw, 220px);
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-  color: #fff;
-  text-transform: lowercase;
-  white-space: nowrap;
+@keyframes heroPhotoIn { from { opacity: 0; scale: 1.04; } }
+
+.hero-center {
   position: absolute;
-  /* backwards fill: after the entrance, the scroll-driven opacity takes over */
-  opacity: calc(1 - var(--p) * 2.5);
-  translate: calc(var(--p) * -24vw) 0;
-  animation: heroWordIn 1s cubic-bezier(.2,.7,.2,1) backwards;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(48px, 14vw, 240px);
+  padding: 0 24px 12vh;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: lowercase;
+  opacity: calc(1 - var(--fade));
+  translate: 0 calc(var(--fade) * -24px);
+  animation: heroFadeIn .8s .5s cubic-bezier(.2,.7,.2,1) backwards;
 }
-.hero-word.w1 { left: 4%; top: 4%; }
-.hero-word.w2 { left: 4%; top: 36%; }
-.hero-word.w3 { right: 4%; top: 62%; translate: calc(var(--p) * -12vw) 0; }
-.hero-word.w1 { animation-delay: 0.1s; }
-.hero-word.w2 { animation-delay: 0.25s; }
-.hero-word.w3 { animation-delay: 0.4s; }
-@keyframes heroWordIn {
-  from { opacity: 0; filter: blur(20px); }
-  to   { opacity: 1; filter: blur(0); }
+.hero-center p { max-width: 17ch; text-wrap: balance; }
+.hero-center p:last-child { margin-top: 4.5em; text-align: right; }
+@keyframes heroFadeIn { from { opacity: 0; } }
+
+/* Wordmark across the bottom; the white dot is where the reveal starts. */
+.hero-mark {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 3;
+  overflow: hidden;   /* the words rise out of this mask on load */
+  padding: 0 1.2vw;
+  font-weight: 600;
+  font-size: 14vw;   /* "clothing engine." fills the width (measured: no overflow at 1440) */
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  color: #fff;
 }
-.hero-word-dot {
+.hero-mark-in {
+  display: block;
+  animation: heroMarkIn 1s .1s cubic-bezier(.2,.7,.2,1) backwards;
+}
+@keyframes heroMarkIn { from { translate: 0 100%; } }
+.hero-dot {
   display: inline-block;
+  width: 0.17em; height: 0.17em;
+  margin-left: 0.04em;
+  border-radius: 50%;
   background: #fff;
-  color: #000;
-  margin-left: 8px;
-  padding: 0 0.18em 0.06em;
-  border-radius: 12px;
-  font-weight: 900;
-  vertical-align: baseline;
   /* hides as soon as .hero-window (same spot, same color) takes over */
   opacity: calc(1 - var(--p) * 200);
 }
 
-.hero-desc {
-  max-width: 340px;
-  text-wrap: pretty;
-  font-size: 16px;
-  line-height: 1.45;
-  color: rgba(255,255,255,0.85);
-  text-transform: lowercase;
-  opacity: 0;
-  animation: heroDescIn 1s 0.6s cubic-bezier(.2,.7,.2,1) forwards;
-}
-@keyframes heroDescIn { to { opacity: 1; } }
-.hero-desc strong { color: #fff; font-weight: 600; }
-
-.hero-bottom {
-  position: relative;
-  z-index: 4;
-  opacity: calc(1 - var(--fade));
-  translate: 0 calc(var(--fade) * 24px);
-  padding: 0 32px 56px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  flex-shrink: 0;
-}
-.hero-cta .pill { height: 44px; padding: 0 22px; }   /* 44px touch target */
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  align-items: center;
-}
+/* faded-out content leaves the tab order and the accessibility tree too */
+.hero.is-open .hero-center { visibility: hidden; }
 
 @media (max-width: 700px) {
-  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .hero-center { flex-direction: column; gap: 0; padding-bottom: 30vh; }
+  .hero-center p:last-child { margin-top: 2.5em; align-self: flex-end; }
+  .hero-center { align-items: flex-start; padding-inline: 24px; }
+  .hero-center p:first-child { align-self: flex-start; }
+  /* two lines on phones, so the words stay big */
+  .hero-mark { font-size: 27vw; line-height: 0.86; padding-bottom: 92px; overflow: visible; }
+  .hero-mark-in > span { display: block; }
 }
 
-.hero-desc-wrap {
-  position: absolute; right: 4%; top: 11%; z-index: 5; max-width: 340px;
-  opacity: calc(1 - var(--fade));
-  translate: 0 calc(var(--fade) * -24px);
-}
-/* faded-out controls leave the tab order too */
-.hero.is-open .hero-bottom,
-.hero.is-open .hero-desc-wrap { visibility: hidden; }
-.hero-desc { text-align: right; }
-@media (max-width: 700px) {
-  .hero-desc-wrap { top: auto; bottom: 8px; left: 4%; right: 4%; max-width: none; }
-  .hero-desc { text-align: left; max-width: 30ch; }
-}
-@media (max-width: 700px) {
-  .hero-pin { min-height: 740px; }  /* short phones scroll a little instead of overlapping */
-}
-
-/* Expanding window: starts exactly over the "." and scales to cover the pin. */
+/* Expanding window: starts exactly over the dot and scales to cover the pin. */
 .hero-window {
   position: absolute;
   z-index: 6;
   background: #fff;
-  border-radius: 12px;
+  border-radius: 50%;
   opacity: calc(var(--p) * 200);
   transform-origin: center;
   pointer-events: none;

@@ -48,7 +48,7 @@ function ProcessRow({ step, idx }) {
   );
 }
 
-export function Process({ audio }) {
+export function Process() {
   return (
     <section className="section dark" id="process">
       <div className="container">
@@ -68,8 +68,7 @@ export function Process({ audio }) {
         <div className="process-cta">
           <div className="process-cta-text">{T('¿Listo para empezar? Una llamada de 60 minutos es suficiente.')}</div>
           <Magnetic strength={0.06}>
-            <a href="#contact" className="pill solid"
-               onMouseEnter={audio.hover} onClick={audio.click}>
+            <a href="#contact" className="pill solid">
               {T('INICIAR PROYECTO')} <Icons.ArrowDR size={12}/>
             </a>
           </Magnetic>

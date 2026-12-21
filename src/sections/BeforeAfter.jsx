@@ -5,10 +5,10 @@ import { T, Tdata } from '../i18n';
    Rows line up, so at any split the question (left) meets its answer (right).
    Sample data, labeled below the box. */
 const ITEMS = [
-  { ask: 'Hola, ¿precio de la chaqueta denim?', name: 'Chaqueta denim vintage', size: 'M · 9/10', price: '₡18.000', status: 'Disponible' },
-  { ask: '¿Todavía tiene el vestido floral?',   name: 'Vestido floral 90s',     size: 'S · 8/10', price: '₡12.500', status: 'Vendida' },
-  { ask: '¿La sudadera la tiene en L?',         name: 'Sudadera universitaria', size: 'L · 9/10', price: '₡15.000', status: 'Disponible' },
-  { ask: '¿Me aparta la camisa de lino?',       name: 'Camisa de lino',         size: 'M · 7/10', price: '₡8.000',  status: 'Reservada' },
+  { ask: 'eso esoo, a cuanto la detroit?',          name: 'Chaqueta Detroit',       size: 'M · 9/10', price: '₡18.000', status: 'Disponible' },
+  { ask: 'todavia tienes aquel vestido verde?',     name: 'Vestido verde',          size: 'S · 8/10', price: '₡12.500', status: 'Vendida' },
+  { ask: 'de por casualidad la sudadera es L?',     name: 'Sudadera universitaria', size: 'L · 9/10', price: '₡15.000', status: 'Disponible' },
+  { ask: 'me puede apartar esa chema de los 90s?',  name: 'Camisa 90s',             size: 'M · 7/10', price: '₡8.000',  status: 'Reservada' },
 ];
 const DIM = new Set(['Vendida', 'Reservada']);
 

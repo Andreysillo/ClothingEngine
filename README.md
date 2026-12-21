@@ -19,11 +19,11 @@ index.html                 Entrada HTML (fuentes de Google + #root)
 src/
   main.jsx                 Monta <App/> e importa los estilos
   App.jsx                  Compone las secciones de la página
-  config.js                Ajustes visuales (peso display, marquee, cursor…)
+  config.js                Ajustes (cursor) y datos de contacto
   i18n.js                  Traducciones ES/EN: T(), setI18nLang()
-  hooks/useAudioSystem.js  Sonidos de hover/click (Web Audio)
   lib/scroll.js            Loop de scroll único (rAF) con suscriptores
-  components/              Piezas reutilizables: Icons, Nav, MenuOverlay, Marquee
+  assets/                  Foto del hero (Unsplash, licencia Unsplash)
+  components/              Piezas reutilizables: Icons, Nav, MenuDock, MenuOverlay, LangToggle
     effects/               CustomCursor, Magnetic, Tilt3D, SvgDefs
     scroll/                Parallax, HorizontalScroll, Scrollytell, Curtain…
   sections/                Una sección de la página por archivo (Hero, Values, Services, ElPanel, Faq…)

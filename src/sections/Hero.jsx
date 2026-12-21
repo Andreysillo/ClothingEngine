@@ -1,23 +1,24 @@
 import { useEffect, useRef } from 'react';
-import * as Icons from '../components/Icons';
-import { Magnetic } from '../components/effects/Magnetic';
 import { prefersReducedMotion, subscribeScroll } from '../lib/scroll';
 import { T } from '../i18n';
+// Photo: Jonathan Cosens Photography on Unsplash (Unsplash License), unsplash.com/photos/dFzte2y-VQQ
+import photoLg from '../assets/hero-rack-1600.webp';
+import photoSm from '../assets/hero-rack-800.webp';
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 // Maps p in [a, b] to [0, 1].
 const span = (p, a, b) => clamp01((p - a) / (b - a));
 
-/* Expanding reveal: the white "." after "engine" grows until it fills the
-   screen and hands off to the white marquee below; the CE mark appears
-   inside it. Only transform and opacity change per frame. */
+/* Expanding reveal: the white "." of the wordmark grows into a circle that
+   fills the screen and hands off to the white section below; the CE mark
+   appears inside it. Only transform and opacity change per frame. */
 function useExpandingReveal() {
   const ref = useRef(null);
   useEffect(() => {
     const hero = ref.current;
     if (!hero || prefersReducedMotion()) return;
     const pin = hero.querySelector('.hero-pin');
-    const dot = hero.querySelector('.hero-word-dot');
+    const dot = hero.querySelector('.hero-dot');
     const win = hero.querySelector('.hero-window');
     let top = 0, dist = 1, maxScale = 1, open = false;
 
@@ -29,8 +30,8 @@ function useExpandingReveal() {
       const W = pin.offsetWidth, H = pin.offsetHeight;
       Object.assign(win.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
       const cx = x + w / 2, cy = y + h / 2;
-      // 1.2 keeps the scaled corner radius off-screen.
-      maxScale = 1.2 * Math.max((2 * Math.max(cx, W - cx)) / w, (2 * Math.max(cy, H - cy)) / h);
+      // A circle covers the screen once its radius reaches the farthest corner.
+      maxScale = 1.05 * (2 * Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy))) / w;
       top = hero.offsetTop;
       dist = Math.max(1, hero.offsetHeight - H);
     };
@@ -57,7 +58,7 @@ function useExpandingReveal() {
 }
 
 /* ===== HERO ===== */
-export function Hero({ audio }) {
+export function Hero() {
   const ref = useExpandingReveal();
   return (
     <section className="hero" id="top" ref={ref}>
@@ -65,33 +66,22 @@ export function Hero({ audio }) {
         <h1 className="sr-only">
           Clothing Engine — {T('Páginas web y sistemas de inventario para tiendas de ropa de segunda mano.')}
         </h1>
-        <div className="hero-stage">
-          <div className="hero-word w1" aria-hidden="true">{T('somos')}</div>
-          <div className="hero-word w2" aria-hidden="true">clothing</div>
-          <div className="hero-word w3" aria-hidden="true">engine<span className="hero-word-dot">.</span></div>
 
-          <div className="hero-desc-wrap">
-            <p className="hero-desc">
-              {T('páginas web y sistemas de inventario para tiendas de ropa de segunda mano.')}<br/>
-              <strong>{T('tú eliges qué necesitas.')}</strong>
-            </p>
-          </div>
+        <picture>
+          <source media="(max-width: 700px)" srcSet={photoSm}/>
+          <img className="hero-photo" src={photoLg} alt="" fetchPriority="high"/>
+        </picture>
+
+        <div className="hero-center">
+          <p>{T('páginas web y sistemas de inventario para tiendas de ropa de segunda mano.')}</p>
+          <p>{T('tú eliges qué necesitas.')}</p>
         </div>
 
-        <div className="hero-bottom">
-          <div className="hero-cta">
-            <Magnetic strength={0.06}>
-              <a href="#contact" className="pill solid hero-primary"
-                 onMouseEnter={audio.hover} onClick={audio.click}>
-                {T('AGENDAR REUNIÓN GRATIS')} <Icons.ArrowDR size={12}/>
-              </a>
-            </Magnetic>
-            <a href="#services" className="pill ghost hero-secondary"
-               onMouseEnter={audio.hover} onClick={audio.click}>
-              {T('Ver servicios')}
-            </a>
-          </div>
-        </div>
+        <p className="hero-mark" aria-hidden="true">
+          <span className="hero-mark-in">
+            <span>clothing</span> <span>engine<span className="hero-dot"/></span>
+          </span>
+        </p>
 
         {/* ponytail: "CE" stands in for the real logo; swap the text for an <svg> once it exists. */}
         <div className="hero-window" aria-hidden="true"/>

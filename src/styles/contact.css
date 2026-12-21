@@ -1,7 +1,7 @@
 /* ===== CONTACT ===== */
 .contact-section {
   position: relative;
-  padding: 140px 32px 80px;
+  padding: 140px 32px 112px;   /* room for the fixed menu at the bottom */
   background: #000;
   overflow: hidden;
 }

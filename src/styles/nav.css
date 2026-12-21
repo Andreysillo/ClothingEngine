@@ -44,6 +44,7 @@
   scale: 0.91;   /* 22px to 20px without relayout */
 }
 .nav-actions {
+  margin-left: auto;   /* stays right while the brand is out of the flow */
   display: flex;
   gap: 10px;
   align-items: center;
@@ -69,9 +70,9 @@
 /* 40px to look at, 44px to hit (inset counts from inside the 1px border). */
 .pill::after { content: ''; position: absolute; inset: -3px 0; }
 /* The arrow nudges toward where the link goes (secondary action). */
-a.pill > svg, .services-both a > svg { transition: translate .15s ease-out; }
+a.pill > svg, .nav-cta > svg, .services-both a > svg { transition: translate .15s ease-out; }
 @media (hover: hover) {
-  a.pill:hover > svg, .services-both a:hover > svg { translate: 2px 2px; }
+  a.pill:hover > svg, .nav-cta:hover > svg, .services-both a:hover > svg { translate: 2px -2px; }   /* the icon is ↗ */
 }
 /* Hover in fast, out at the base speed. Order: bg, color, border, scale, translate. */
 .pill:hover { transition-duration: .12s, .12s, .12s, .15s, .35s; }
@@ -83,24 +84,12 @@ a.pill > svg, .services-both a > svg { transition: translate .15s ease-out; }
 }
 .pill.ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
 
-.pill.ghost-dark {
-  border-color: rgba(0,0,0,0.2);
-  color: #000;
-}
-.pill.ghost-dark:hover { background: rgba(0,0,0,0.06); }
-
 .pill.solid {
   background: #fff;
   color: #000;
   border-color: #fff;
 }
 .pill.solid:hover { background: #000; color: #fff; border-color: #fff; }
-
-.pill.solid-dark {
-  background: #000;
-  color: #fff;
-}
-.pill.solid-dark:hover { background: #fff; color: #000; }
 
 .pill.icon-only {
   width: 40px;
@@ -119,21 +108,8 @@ a.pill > svg, .services-both a > svg { transition: translate .15s ease-out; }
 .pill.lang-toggle span:not(.lang-on):not(.lang-sep) { opacity: 0.45; }
 .pill.lang-toggle .lang-on { opacity: 1; font-weight: 700; }
 
-.icon-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid currentColor;
-  transition: background-color .3s cubic-bezier(.2,.7,.2,1), color .3s cubic-bezier(.2,.7,.2,1), scale .15s ease-out, translate .35s cubic-bezier(.2,.7,.2,1);
-  cursor: pointer;
-}
-.icon-btn:hover { background: currentColor; transition-duration: .12s, .12s, .15s, .35s; }
 /* Press feedback: a small dip, never from or to 0. */
-.pill:active, .icon-btn:active, .contact-pill:active, .pd-nav-item:active { scale: 0.97; }
-.icon-btn:hover svg { color: var(--black); }
+.pill:active, .nav-cta:active, .menu-dock:active, .contact-pill:active, .pd-nav-item:active { scale: 0.97; }
 
 /* Menu overlay */
 .menu-overlay {
@@ -185,16 +161,94 @@ a.pill > svg, .services-both a > svg { transition: translate .15s ease-out; }
   right: 32px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   color: var(--n-600);
   font-size: 13px;
 }
 
+/* In the hero the wordmark is the logo; the small brand appears once it is gone. */
+.nav-brand { transition: scale .35s cubic-bezier(.2,.7,.2,1), translate .35s cubic-bezier(.2,.7,.2,1), opacity .3s ease, visibility 0s; }
+.nav:not(.past-hero) .nav-brand { position: absolute; opacity: 0; visibility: hidden; transition: scale .35s cubic-bezier(.2,.7,.2,1), translate .35s cubic-bezier(.2,.7,.2,1), opacity .3s ease, visibility 0s .3s; }
+
+/* Contact card (subtle, after unanim's "Book a call"): mark, two lines, arrow. */
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px 8px 8px;
+  min-height: 44px;
+  border-radius: 14px;
+  background: rgba(28,28,28,0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  transition: background-color .25s ease, scale .15s ease-out, translate .35s cubic-bezier(.2,.7,.2,1);
+}
+.nav-cta:hover { background: rgba(48,48,48,0.8); transition-duration: .12s, .15s, .35s; }
+.nav-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nav-cta-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.nav-cta-text { display: grid; line-height: 1.2; margin-right: 18px; white-space: nowrap; }
+.nav-cta-text strong { font-size: 15px; font-weight: 600; }
+.nav-cta-text small { font-size: 13px; color: var(--n-400); }
+/* On the solid bar the card shrinks to one line. */
+.nav.scrolled .nav-cta { padding-block: 4px; background: rgba(255,255,255,0.08); }
+.nav.scrolled .nav-cta-mark { width: 32px; height: 32px; font-size: 11px; }
+.nav.scrolled .nav-cta-text small { display: none; }
+
+/* Menu fixed at the bottom: label + icon, and a white chip with the current section. */
+.menu-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 260px;
+  height: 56px;
+  padding: 0 8px 0 24px;
+  border-radius: 999px;
+  background: rgba(20,20,20,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color .25s ease, scale .15s ease-out;
+}
+.menu-dock:hover { background: rgba(40,40,40,0.85); transition-duration: .12s, .15s; }
+.menu-dock:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.menu-dock-label { margin-right: auto; }
+.menu-dock-here {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+}
+
 @media (max-width: 600px) {
-  .nav-contact { display: none; }   /* still in the menu overlay */
   .nav-brand, .nav.scrolled .nav-brand { font-size: 16px; scale: 1; white-space: nowrap; }
   .nav { padding-inline: 16px; }
   .nav-actions { gap: 6px; }
-}
-@media (max-width: 420px) {
-  .nav-mute { display: none; }
+  .nav .lang-toggle { display: none; }   /* lives in the menu on phones */
+  .nav-cta { gap: 10px; padding-right: 12px; }
+  .nav-cta-text { margin-right: 6px; }
+  .nav-cta-text small { font-size: 12px; }
+  .nav-cta-mark { display: none; }   /* two text lines fit only without it */
+  .nav-cta { padding-left: 14px; }
+  .menu-dock { bottom: 16px; min-width: 0; width: calc(100% - 64px); max-width: 320px; }
 }

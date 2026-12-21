@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
 import { SETTINGS } from './config';
 import { setI18nLang, T } from './i18n';
-import { useAudioSystem } from './hooks/useAudioSystem';
 import { Nav } from './components/Nav';
 import { MenuOverlay } from './components/MenuOverlay';
-import { Marquee } from './components/Marquee';
+import { MenuDock } from './components/MenuDock';
 import { SvgDefs } from './components/effects/SvgDefs';
 import { CustomCursor } from './components/effects/CustomCursor';
 import { Curtain } from './components/scroll/Curtain';
@@ -22,7 +21,6 @@ import { prefersReducedMotion } from './lib/scroll';
 
 export default function App() {
   const t = SETTINGS;
-  const audio = useAudioSystem(true);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Language (ES source / EN). Applied synchronously during render so every
@@ -32,10 +30,7 @@ export default function App() {
     catch { return 'es'; }
   });
   setI18nLang(lang);
-  const toggleLang = () => {
-    audio.click();
-    setLang((l) => (l === 'es' ? 'en' : 'es'));
-  };
+  const toggleLang = () => setLang((l) => (l === 'es' ? 'en' : 'es'));
   useEffect(() => {
     document.documentElement.lang = lang;
     try { localStorage.setItem('tiq-lang', lang); } catch {}
@@ -56,20 +51,12 @@ export default function App() {
       <SvgDefs/>
       {t.customCursor && !prefersReducedMotion() && <CustomCursor/>}
 
-      <Nav muted={audio.muted}
-           onToggleMute={() => audio.setMuted((m) => !m)}
-           onOpenMenu={() => setMenuOpen(true)}
-           lang={lang}
-           onToggleLang={toggleLang}
-           audio={audio}
-           inert={menuOpen}/>
-      <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} audio={audio}/>
+      <Nav lang={lang} onToggleLang={toggleLang} inert={menuOpen}/>
+      <MenuDock onOpen={() => setMenuOpen(true)} inert={menuOpen}/>
+      <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} lang={lang} onToggleLang={toggleLang}/>
 
       <main id="main" inert={menuOpen}>
-      <Hero audio={audio}/>
-
-      <Marquee variant="light" speed={18}
-               items={['No plugins','No plantillas','Solo código puro','Nativo','Seguro','Para segunda mano']}/>
+      <Hero/>
 
       <Values/>
 
@@ -78,21 +65,21 @@ export default function App() {
       <Manifesto/>
 
       <Curtain>
-        <Services audio={audio}/>
+        <Services/>
       </Curtain>
 
       <ElPanel/>
 
-      <Process audio={audio}/>
+      <Process/>
 
 
       <Curtain>
         <About/>
       </Curtain>
 
-      <Faq audio={audio}/>
+      <Faq/>
 
-      <Contact audio={audio}/>
+      <Contact/>
       </main>
     </>
   );

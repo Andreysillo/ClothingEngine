@@ -11,7 +11,7 @@ export function About() {
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div className="section-header">
           <h2 className="section-title smaller">
-            {T('No somos corporativos')}
+            {T('Sobre nosotros')}
           </h2>
         </div>
 

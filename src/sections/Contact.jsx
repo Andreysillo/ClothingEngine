@@ -2,7 +2,7 @@ import * as Icons from '../components/Icons';
 import { CONTACT, whatsappLink } from '../config';
 import { T } from '../i18n';
 
-export function Contact({ audio }) {
+export function Contact() {
   const meetingLink = whatsappLink(T('Hola, quiero agendar una reunión gratis para mi tienda.'));
   const channels = [
     { Icon: Icons.WhatsApp, label: 'WhatsApp', sub: CONTACT.whatsappLabel, href: meetingLink },
@@ -17,8 +17,7 @@ export function Contact({ audio }) {
           {T('Agenda una reunión gratis: conversamos sobre tu tienda y te decimos qué haríamos y cuánto costaría.')}
         </p>
 
-        <a className="pill solid contact-cta" href={meetingLink} target="_blank" rel="noopener noreferrer"
-           onMouseEnter={audio.hover} onClick={audio.click}>
+        <a className="pill solid contact-cta" href={meetingLink} target="_blank" rel="noopener noreferrer">
           {T('AGENDAR REUNIÓN GRATIS')} <Icons.ArrowDR size={14}/>
         </a>
 
@@ -26,8 +25,7 @@ export function Contact({ audio }) {
           {channels.map(({ Icon, label, sub, href }) => (
             <a key={label} className="contact-pill" href={href}
                target={href.startsWith('http') ? '_blank' : undefined}
-               rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-               onMouseEnter={audio.hover} onClick={audio.click}>
+               rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>
               <Icon size={16}/>
               <span>{label}</span>
               <span className="dot"/>

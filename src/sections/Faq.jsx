@@ -19,7 +19,7 @@ const QUESTIONS = [
   },
 ];
 
-export function Faq({ audio }) {
+export function Faq() {
   return (
     <section className="section dark faq" id="faq">
       <div className="container faq-grid">
@@ -30,7 +30,7 @@ export function Faq({ audio }) {
         <div className="faq-list">
           {QUESTIONS.map(({ q, a }) => (
             <details key={q} className="faq-item" name="faq">
-              <summary onMouseEnter={audio.hover} onClick={audio.click}>
+              <summary>
                 <span>{T(q)}</span>
                 <span className="faq-icon" aria-hidden="true"/>
               </summary>
