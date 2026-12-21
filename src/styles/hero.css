@@ -1,9 +1,17 @@
 /* ===== HERO ===== */
+/* The section is taller than the screen; .hero-pin sticks while the extra
+   height is scrolled, and Hero.jsx turns that scroll into --p (0 to 1). */
 .hero {
+  --p: 0; --fade: 0; --logo: 0;
   position: relative;
+  height: 220vh;
+  background: #000;
+}
+.hero-pin {
+  position: sticky;
+  top: 0;
   height: 100vh;
   min-height: 620px;
-  background: #000;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -21,14 +29,6 @@
   background:
     radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.4) 100%);
   z-index: 2;
-}
-.hero-fade {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 180px;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent, #000);
-  z-index: 3;
 }
 
 
@@ -49,14 +49,18 @@
   color: #fff;
   text-transform: lowercase;
   white-space: nowrap;
-  opacity: 0;
-  animation: heroWordIn 1s cubic-bezier(.2,.7,.2,1) forwards;
+  position: absolute;
+  /* backwards fill: after the entrance, the scroll-driven opacity takes over */
+  opacity: calc(1 - var(--p) * 2.5);
+  translate: calc(var(--p) * -24vw) 0;
+  animation: heroWordIn 1s cubic-bezier(.2,.7,.2,1) backwards;
 }
+.hero-word.w1 { left: 4%; top: 4%; }
+.hero-word.w2 { left: 4%; top: 36%; }
+.hero-word.w3 { right: 4%; top: 62%; translate: calc(var(--p) * -12vw) 0; }
 .hero-word.w1 { animation-delay: 0.1s; }
 .hero-word.w2 { animation-delay: 0.25s; }
 .hero-word.w3 { animation-delay: 0.4s; }
-.hero-word-wrap { z-index: 4; }
-.hero-device-inner { width: 100%; height: 100%; }
 @keyframes heroWordIn {
   from { opacity: 0; filter: blur(20px); }
   to   { opacity: 1; filter: blur(0); }
@@ -70,10 +74,8 @@
   border-radius: 12px;
   font-weight: 900;
   vertical-align: baseline;
-}
-
-@keyframes heroFadeUp {
-  to { opacity: 1; transform: translateY(0); }
+  /* hides as soon as .hero-window (same spot, same color) takes over */
+  opacity: calc(1 - var(--p) * 200);
 }
 
 .hero-desc {
@@ -89,11 +91,11 @@
 @keyframes heroDescIn { to { opacity: 1; } }
 .hero-desc strong { color: #fff; font-weight: 600; }
 
-.hero-device-OLD-REMOVED { display: none; }
-
 .hero-bottom {
   position: relative;
   z-index: 4;
+  opacity: calc(1 - var(--fade));
+  translate: 0 calc(var(--fade) * 24px);
   padding: 0 32px 56px;
   display: flex;
   justify-content: space-between;
@@ -167,9 +169,6 @@
 }
 @media (max-width: 700px) {
   .hero-bottom { flex-direction: column; align-items: flex-start; }
-  .hero-word.w2 { right: auto; left: 4%; top: 28%; }
-  .hero-word.w3 { left: 18%; top: 50%; }
-  .hero-device { display: none; }
 }
 
 .hero-noise {
@@ -184,16 +183,54 @@
 
 
 
-.hero-desc-wrap { position: absolute; right: 4%; top: 11%; z-index: 5; max-width: 340px; }
+.hero-desc-wrap {
+  position: absolute; right: 4%; top: 11%; z-index: 5; max-width: 340px;
+  opacity: calc(1 - var(--fade));
+  translate: 0 calc(var(--fade) * -24px);
+}
+/* faded-out controls leave the tab order too */
+.hero.is-open .hero-bottom,
+.hero.is-open .hero-desc-wrap { visibility: hidden; }
 .hero-desc { text-align: right; }
 @media (max-width: 700px) {
   .hero-desc-wrap { top: auto; bottom: 8px; left: 4%; right: 4%; max-width: none; }
   .hero-desc { text-align: left; max-width: 30ch; }
 }
 @media (max-width: 700px) {
-  .hero { min-height: 740px; }  /* short phones scroll a little instead of overlapping */
+  .hero-pin { min-height: 740px; }  /* short phones scroll a little instead of overlapping */
 }
 @media (max-width: 380px) {
   .cta-cluster .icon-btn, .cta-cluster::before { display: none; }
   .cta-cluster { padding: 8px; }
+}
+
+/* Expanding window: starts exactly over the "." and scales to cover the pin. */
+.hero-window {
+  position: absolute;
+  z-index: 6;
+  background: #fff;
+  border-radius: 12px;
+  opacity: calc(var(--p) * 200);
+  transform-origin: center;
+  pointer-events: none;
+}
+.hero-logo {
+  position: absolute; inset: 0;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: clamp(160px, 30vw, 420px);
+  letter-spacing: -0.07em;
+  line-height: 1;
+  color: #000;
+  opacity: var(--logo);
+  scale: calc(0.86 + var(--logo) * 0.14);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: auto; }
+  .hero-pin { position: relative; }
+  .hero-window, .hero-logo { display: none; }
 }
