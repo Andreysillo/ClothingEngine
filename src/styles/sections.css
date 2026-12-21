@@ -11,34 +11,12 @@
   position: relative;
   margin-bottom: 80px;
 }
-.section-tag {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  color: var(--n-500);
-  margin-bottom: 24px;
-}
-.section-tag-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  font-size: 10px;
-}
-.section.light .section-tag { color: var(--n-500); }
 
 .section-title {
   font-size: clamp(48px, 10vw, 140px);
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
   line-height: 0.85;
   position: relative;
   text-wrap: balance;
@@ -54,7 +32,6 @@
   line-height: 1.4;
 }
 .section.dark .section-subtitle { color: var(--n-500); }
-
 
 /* Services cards */
 .services-grid {
@@ -76,22 +53,15 @@
   gap: 24px;
   position: relative;
   transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s;
-  min-height: 460px;
-  border: 1px solid #000;
+  min-height: 340px;
 }
 .service-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 30px 70px rgba(0,0,0,0.35);
 }
-.service-num {
-  font-size: 140px;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--n-800);
-  letter-spacing: -0.05em;
-}
+
 .service-title {
-  font-size: clamp(22px, 2.4vw, 30px);
+  font-size: clamp(28px, 3.2vw, 44px);   /* the title carries the card now that the number is gone */
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.02em;
@@ -99,49 +69,19 @@
 }
 .service-desc {
   color: var(--n-400);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
+  max-width: 46ch;
   flex: 1;
 }
-.service-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.tag {
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--n-700);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--n-400);
-}
+
 .service-card-foot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid var(--n-800);
-  padding-top: 20px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+  padding-top: 8px;
+  font-size: 12px;
   color: var(--n-600);
-}
-
-/* Floating paths bg */
-.float-paths {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.float-paths svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 
 .services-both {

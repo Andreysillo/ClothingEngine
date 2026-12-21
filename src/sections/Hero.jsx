@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import * as Icons from '../components/Icons';
-import { LiquidBlobs } from '../components/effects/LiquidBlobs';
 import { Magnetic } from '../components/effects/Magnetic';
 import { prefersReducedMotion, subscribeScroll } from '../lib/scroll';
 import { T } from '../i18n';
@@ -63,11 +62,6 @@ export function Hero({ audio }) {
   return (
     <section className="hero" id="top" ref={ref}>
       <div className="hero-pin">
-        <div className="hero-bg"/>
-        <LiquidBlobs count={7} intensity={1.1}/>
-        <div className="hero-noise"/>
-        <div className="hero-vignette"/>
-
         <h1 className="sr-only">
           Clothing Engine — {T('Páginas web y sistemas de inventario para tiendas de ropa de segunda mano.')}
         </h1>
@@ -87,17 +81,10 @@ export function Hero({ audio }) {
         <div className="hero-bottom">
           <div className="hero-cta">
             <Magnetic strength={0.06}>
-              <div className="cta-cluster">
-                <a href="#contact" className="icon-btn"
-                   onMouseEnter={audio.hover} onClick={audio.click} tabIndex={-1} aria-hidden="true"
-                   style={{ borderColor: '#fff', color: '#fff' }}>
-                  <Icons.ArrowR size={18}/>
-                </a>
-                <a href="#contact" className="pill solid"
-                   onMouseEnter={audio.hover} onClick={audio.click}>
-                  {T('AGENDAR REUNIÓN GRATIS')} <Icons.ArrowDR size={12}/>
-                </a>
-              </div>
+              <a href="#contact" className="pill solid hero-primary"
+                 onMouseEnter={audio.hover} onClick={audio.click}>
+                {T('AGENDAR REUNIÓN GRATIS')} <Icons.ArrowDR size={12}/>
+              </a>
             </Magnetic>
             <a href="#services" className="pill ghost hero-secondary"
                onMouseEnter={audio.hover} onClick={audio.click}>

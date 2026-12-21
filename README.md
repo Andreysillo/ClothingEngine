@@ -23,8 +23,8 @@ src/
   i18n.js                  Traducciones ES/EN: T(), setI18nLang()
   hooks/useAudioSystem.js  Sonidos de hover/click (Web Audio)
   lib/scroll.js            Loop de scroll único (rAF) con suscriptores
-  components/              Piezas reutilizables: Icons, Nav, MenuOverlay, Marquee, FloatingPaths
-    effects/               CustomCursor, LiquidBlobs, Magnetic, Tilt3D, SvgDefs…
+  components/              Piezas reutilizables: Icons, Nav, MenuOverlay, Marquee
+    effects/               CustomCursor, Magnetic, Tilt3D, SvgDefs
     scroll/                Parallax, HorizontalScroll, Scrollytell, Curtain…
   sections/                Una sección de la página por archivo (Hero, Values, Services, ElPanel, Faq…)
   styles/                  CSS global partido por zona; index.css define el orden

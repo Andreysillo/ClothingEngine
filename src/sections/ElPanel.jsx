@@ -4,7 +4,7 @@ import { prefersReducedMotion } from '../lib/scroll';
 import { T, Tdata } from '../i18n';
 
 /* ===== EL PANEL — scrollytell: a sample admin panel that changes view per step ===== */
-// Sample data only: the mock is labeled "DEMO · DATOS DE EJEMPLO".
+// Sample data only: the mock is labeled "Demo · datos de ejemplo".
 const STATES = [
   {
     key: 'inventory', nav: 'Inventario',
@@ -118,7 +118,7 @@ function PanelDevice({ active }) {
       <div className="pd-bar">
         <span className="pd-dots" aria-hidden="true"><i/><i/><i/></span>
         <span className="pd-url">{T('panel.tutienda.com')}</span>
-        <span className="pd-demo">{T('DEMO · DATOS DE EJEMPLO')}</span>
+        <span className="pd-demo">{T('Demo · datos de ejemplo')}</span>
       </div>
 
       <div className="pd-body">
@@ -183,8 +183,7 @@ export function ElPanel() {
     <section className="section dark panel-section" id="panel">
       <div className="container">
         <div className="section-header">
-          <div className="section-tag"><span className="section-tag-num">02</span> {T('EL PANEL ADMIN')}</div>
-          <h2 className="section-title smaller">{T('Tu tienda, desde adentro.')}</h2>
+          <h2 className="section-title smaller">{T('Tu tienda, desde adentro')}</h2>
           <p className="section-subtitle">{T('Así se ve un panel hecho para segunda mano. Baja para recorrer cinco vistas.')}</p>
         </div>
       </div>
@@ -193,9 +192,8 @@ export function ElPanel() {
         className="panel-scrolly"
         side="left"
         stepHeight={56}
-        steps={STATES.map((s, i) => (
+        steps={STATES.map((s) => (
           <div key={s.key}>
-            <div className="step-num">{String(i + 1).padStart(2, '0')} / {String(STATES.length).padStart(2, '0')}</div>
             <h3>{T(s.title)}</h3>
             <p>{T(s.desc)}</p>
           </div>

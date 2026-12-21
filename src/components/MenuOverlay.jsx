@@ -19,12 +19,11 @@ export const MenuOverlay = ({ open, onClose, audio }) => {
            onMouseEnter={audio.hover}
            onClick={() => { audio.click(); onClose(); }}
            style={{ '--i': i }}>
-          {String(i+1).padStart(2,'0')} — {T(l.label)}
+          {T(l.label)}
         </a>
       ))}
       <div className="menu-meta">
         <span>Clothing Engine © 2026</span>
-        <span>{T('Desarrollo Nativo · Para Moda')}</span>
       </div>
     </div>
   );

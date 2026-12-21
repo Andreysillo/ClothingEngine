@@ -24,8 +24,7 @@ export function Faq({ audio }) {
     <section className="section dark faq" id="faq">
       <div className="container faq-grid">
         <div className="section-header">
-          <div className="section-tag"><span className="section-tag-num">05</span> {T('PREGUNTAS FRECUENTES')}</div>
-          <h2 className="section-title smaller">{T('Antes de escribirnos.')}</h2>
+          <h2 className="section-title smaller">{T('Antes de escribirnos')}</h2>
         </div>
 
         <div className="faq-list">

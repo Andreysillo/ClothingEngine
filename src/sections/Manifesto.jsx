@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import * as Icons from '../components/Icons';
 import { subscribeScroll } from '../lib/scroll';
 import { HorizontalScroll } from '../components/scroll/HorizontalScroll';
 import { T } from '../i18n';
@@ -8,36 +7,24 @@ import { T } from '../i18n';
 export function Manifesto() {
   const slides = [
     {
-      num: '/M.01',
-      side: 'PRINCIPIO 01',
-      title: 'Para segunda mano. Punto.',
+      title: 'Hecho para segunda mano',
       desc: 'Piezas únicas, estado de cada prenda, drops y fotos como editorial. Construido desde adentro de una tienda real, no genérico.',
-      alt: false,
-      meta: 'VERTICAL — SEGUNDA MANO'
+      alt: false
     },
     {
-      num: '/M.02',
-      side: 'PRINCIPIO 02',
-      title: 'Drop-ready.',
+      title: 'Listo para drops',
       desc: 'Cuenta regresiva, stock liberado a la hora exacta, paneles que aguantan tráfico real sin caerse.',
-      alt: true,
-      meta: 'DROPS — A LA HORA EXACTA'
+      alt: true
     },
     {
-      num: '/M.03',
-      side: 'PRINCIPIO 03',
-      title: 'Sin intermediarios.',
+      title: 'Sin intermediarios',
       desc: 'Pasarela directa a tu cuenta. Cero comisiones por venta. El dinero llega completo.',
-      alt: false,
-      meta: 'COMISIÓN — 0.0%'
+      alt: false
     },
     {
-      num: '/M.04',
-      side: 'PRINCIPIO 04',
-      title: 'Humanos al teléfono.',
-      desc: 'Sin tickets, sin chatbot. Cuando algo falla, hablas directo con quien escribió el código.',
-      alt: true,
-      meta: 'RESPUESTA — < 24 horas'
+      title: 'Humanos al teléfono',
+      desc: 'Sin tickets, sin chatbot. Respondemos en menos de 24 horas y hablas directo con quien escribió el código.',
+      alt: true
     },
   ];
 
@@ -69,32 +56,21 @@ export function Manifesto() {
     <div ref={wrapRef}>
       <HorizontalScroll extraVh={0}>
         <div className="hscroll-slide manifesto-intro">
-          <div className="hscroll-slide-num">{T('SECCIÓN /MANIFESTO')}</div>
           <div>
-            <div className="hscroll-slide-num" style={{ marginBottom: 18 }}>{T('CUATRO COSAS QUE NO NEGOCIAMOS')}</div>
             <h2 className="hscroll-slide-title" style={{ fontSize: 'clamp(48px, 5vw, 88px)' }}>
               {T('Cómo')}
-              <br/>{T('pensamos.')}
+              <br/>{T('pensamos')}
             </h2>
             <p className="hscroll-slide-desc" style={{ marginTop: 32 }}>
-              {T('Cuatro principios que aplican a cada proyecto. Sin excepciones, sin negociación. Desliza →')}
+              {T('Cuatro principios que aplican a cada proyecto, sin excepciones.')}
             </p>
           </div>
-          <div className="hscroll-slide-num">SCROLL ↓ = SLIDE →</div>
         </div>
 
         {slides.map((s) => (
-          <div key={s.num} className={`hscroll-slide manifesto-slide${s.alt ? ' alt' : ''}`}>
-            <div className="flex between center">
-              <div className="hscroll-slide-num">{s.num}</div>
-              <div className="hscroll-slide-num">{T(s.meta)}</div>
-            </div>
+          <div key={s.title} className={`hscroll-slide manifesto-slide${s.alt ? ' alt' : ''}`}>
             <h3 className="hscroll-slide-title">{T(s.title)}</h3>
-            <div className="hscroll-slide-body">
-              <p className="hscroll-slide-desc">{T(s.desc)}</p>
-              <Icons.ArrowR size={48}/>
-            </div>
-            <div className="hscroll-slide-side">{T(s.side)}</div>
+            <p className="hscroll-slide-desc">{T(s.desc)}</p>
           </div>
         ))}
       </HorizontalScroll>

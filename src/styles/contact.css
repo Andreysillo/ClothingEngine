@@ -5,58 +5,6 @@
   background: #000;
   overflow: hidden;
 }
-.contact-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at center, transparent 0%, transparent 30%, rgba(0,0,0,0.7) 70%, #000 100%),
-    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.18) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px;
-  background-position: center, 0 0;
-  opacity: 0.5;
-}
-.contact-bg::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at center, rgba(255,255,255,0.06) 0%, transparent 40%);
-  animation: contactPulse 6s ease-in-out infinite;
-}
-@keyframes contactPulse {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.1); }
-}
-
-.contact-orbits {
-  position: absolute;
-  top: 50%; left: 50%;
-  width: 1100px; height: 1100px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  opacity: 0.35;
-}
-.contact-orbit {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.12);
-}
-.contact-orbit.a { inset: 0; animation: contactSpin 60s linear infinite; }
-.contact-orbit.b { inset: 12%; border-style: dashed; animation: contactSpin 90s linear infinite reverse; }
-.contact-orbit.c { inset: 26%; animation: contactSpin 45s linear infinite; }
-.contact-orbit::before {
-  content: '';
-  position: absolute;
-  top: -4px; left: 50%;
-  width: 8px; height: 8px;
-  background: #fff;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  box-shadow: 0 0 14px rgba(255,255,255,0.6);
-}
-@keyframes contactSpin {
-  to { transform: rotate(360deg); }
-}
 
 .contact-content {
   position: relative;
@@ -104,10 +52,7 @@
   padding: 24px 32px;
   display: flex;
   justify-content: space-between;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
+  font-size: 12px;
   color: var(--n-700);
 }
 
@@ -120,9 +65,7 @@
 .contact-pills { margin-top: 24px; }
 .contact-pill { padding: 12px 22px; font-size: 12px; border-color: rgba(255,255,255,0.3); }
 .contact-pill-sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
   text-transform: none;
   opacity: 0.7;
 }

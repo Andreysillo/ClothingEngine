@@ -48,7 +48,7 @@
   font-size: clamp(64px, 7vw, 112px);
   font-weight: 900;
   line-height: 0.85;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.03em;
 }
 .about-card-meta { display: flex; flex-direction: column; gap: 4px; }
 .about-card-name {

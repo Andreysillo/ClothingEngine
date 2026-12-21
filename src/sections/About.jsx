@@ -1,4 +1,3 @@
-import { FloatingPaths } from '../components/FloatingPaths';
 import { T } from '../i18n';
 
 const FOUNDERS = [
@@ -9,13 +8,10 @@ const FOUNDERS = [
 export function About() {
   return (
     <section className="section light" id="about">
-      <div className="float-paths"><FloatingPaths position={1}/><FloatingPaths position={-1}/></div>
-
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div className="section-header">
-          <div className="section-tag"><span className="section-tag-num">04</span> {T('NOSOTROS')}</div>
           <h2 className="section-title smaller">
-            {T('No somos corporativos.')}
+            {T('No somos corporativos')}
           </h2>
         </div>
 

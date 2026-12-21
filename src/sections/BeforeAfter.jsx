@@ -20,7 +20,7 @@ export function BeforeAfter() {
     <section className="section light ba-section" aria-labelledby="ba-title">
       <div className="container">
         <div className="section-header">
-          <h2 id="ba-title" className="section-title smaller">{T('Del DM a tu tienda.')}</h2>
+          <h2 id="ba-title" className="section-title smaller">{T('Del DM a tu tienda')}</h2>
           <p className="section-subtitle">
             {T('Arrastra la línea para comparar. Lo que hoy te preguntan uno por uno, en tu tienda ya está a la vista: precio, talla y si sigue disponible.')}
           </p>

@@ -12,7 +12,6 @@ const TIQ_EN = {
   'Servicios': 'Services',
   'Proceso': 'Process',
   'Nosotros': 'About',
-  'Desarrollo Nativo · Para Moda': 'Native Development · For Fashion',
 
   /* ===== Hero ===== */
   'somos': 'we are',
@@ -23,64 +22,39 @@ const TIQ_EN = {
   'Solo código puro': 'Pure code only',
   'Nativo': 'Native',
   'Seguro': 'Secure',
-  'Todo en uno': 'All in one',
-  'Sistema nativo': 'Native system',
-  'Alta seguridad': 'High security',
-  'Tu problema nuestro problema': 'Your problem our problem',
 
   /* ===== Manifesto ===== */
-  'SECCIÓN /MANIFESTO': 'SECTION /MANIFESTO',
-  'CUATRO COSAS QUE NO NEGOCIAMOS': "FOUR THINGS WE DON'T NEGOTIATE",
   'Cómo': 'How we',
-  'pensamos.': 'think.',
-  'Cuatro principios que aplican a cada proyecto. Sin excepciones, sin negociación. Desliza →':
-    'Four principles applied to every project. No exceptions, no negotiation. Swipe →',
-  'PRINCIPIO 01': 'PRINCIPLE 01',
-  'PRINCIPIO 02': 'PRINCIPLE 02',
+  'pensamos': 'think',
+  'Cuatro principios que aplican a cada proyecto, sin excepciones.':
+    'Four principles that apply to every project, no exceptions.',
   'Cuenta regresiva, stock liberado a la hora exacta, paneles que aguantan tráfico real sin caerse.':
     'Countdown, stock released at the exact hour, panels that handle real traffic without crashing.',
-  'PRINCIPIO 03': 'PRINCIPLE 03',
-  'Sin intermediarios.': 'No middlemen.',
+  'Sin intermediarios': 'No middlemen',
   'Pasarela directa a tu cuenta. Cero comisiones por venta. El dinero llega completo.':
     'Payment gateway straight to your account. Zero commission per sale. The money arrives in full.',
-  'COMISIÓN — 0.0%': 'COMMISSION — 0.0%',
-  'PRINCIPIO 04': 'PRINCIPLE 04',
-  'Humanos al teléfono.': 'Humans on the phone.',
-  'Sin tickets, sin chatbot. Cuando algo falla, hablas directo con quien escribió el código.':
-    'No tickets, no chatbot. When something breaks, you talk directly to whoever wrote the code.',
-  'RESPUESTA — < 24 horas': 'RESPONSE — < 24 hours',
+  'Humanos al teléfono': 'Humans on the phone',
+  'Sin tickets, sin chatbot. Respondemos en menos de 24 horas y hablas directo con quien escribió el código.':
+    'No tickets, no chatbot. We reply in under 24 hours, and you talk straight to the person who wrote the code.',
 
   /* ===== Services ===== */
-  'SERVICIOS — LO QUE HACEMOS': 'SERVICES — WHAT WE DO',
   'Lo que construimos': 'What we build',
   'Dos productos. Sin plantillas, sin plugins inflados. Código propio para que tu tienda no dependa de nadie.':
     'Two products. No templates, no bloated plugins. Our own code so your store depends on no one.',
-  'Estadísticas': 'Analytics',
-  'Fotos de producto': 'Product photos',
 
   /* ===== Why / Orbital ===== */
 
   /* ===== Process ===== */
-  'PROCESO — CÓMO TRABAJAMOS': 'PROCESS — HOW WE WORK',
-  'Cómo trabajamos.': 'How we work.',
+  'Cómo trabajamos': 'How we work',
   'Reunión Inicial': 'Kickoff Meeting',
   'Te escuchamos durante una hora. Sin formularios. Sin pitch. Aprendemos cómo opera tu marca antes de proponer cualquier cosa.':
     'We listen for an hour. No forms. No pitch. We learn how your brand operates before proposing anything.',
-  'Análisis de negocio': 'Business analysis',
-  'Definición de alcance': 'Scope definition',
-  'Sin costo': 'Free',
   'Prototipo & Diseño': 'Prototype & Design',
   'Prototipos preliminares en tu mano antes del siguiente paso, iteramos contigo hasta que sientas que el producto es tuyo.':
     'Preliminary prototypes in your hand before the next step — we iterate with you until the product feels yours.',
-  'Mockups interactivos': 'Interactive mockups',
-  'Iteración continua': 'Continuous iteration',
-  'Feedback directo': 'Direct feedback',
   'Entrega & Acompañamiento': 'Delivery & Support',
   'No desaparecemos al lanzar. Te capacitamos, monitoreamos las primeras semanas y respondemos por WhatsApp.':
     "We don't vanish at launch. We train you, monitor the first weeks and answer on WhatsApp.",
-  'Soporte WhatsApp': 'WhatsApp support',
-  'Encuesta de satisfacción': 'Satisfaction survey',
-  'Capacitación incluida': 'Training included',
   '¿Listo para empezar? Una llamada de 60 minutos es suficiente.':
     'Ready to start? A 60-minute call is enough.',
   'INICIAR PROYECTO': 'START PROJECT',
@@ -90,13 +64,11 @@ const TIQ_EN = {
   'Drops con cuenta regresiva': 'Drops with a countdown',
 
   /* ===== About ===== */
-  'NOSOTROS': 'ABOUT',
-  'No somos corporativos.': "We're not corporate.",
+  'No somos corporativos': 'We\'re not corporate',
 
   /* ===== Contact ===== */
-  'CONTACTO — HABLEMOS': "CONTACT — LET'S TALK",
   'Hagámoslo': "Let's make it",
-  'real.': 'real.',
+  'real': 'real',
 
   /* ===== Second-hand positioning, values, FAQ, CTAs ===== */
   "Preguntas": "FAQ",
@@ -109,38 +81,29 @@ const TIQ_EN = {
   "Para segunda mano": "For second-hand",
   "Cada prenda": "Every garment",
   "merece una": "deserves a",
-  "segunda vida.": "second life.",
+  'segunda vida': 'second life',
   "Para ropa de": "For second-hand",
   "segunda mano": "clothing",
   "Landing, panel": "Landing, panel",
   "o ambos": "or both",
-  "VERTICAL — SEGUNDA MANO": "VERTICAL — SECOND-HAND",
-  "Para segunda mano. Punto.": "For second-hand. Period.",
+  'Hecho para segunda mano': 'Made for second-hand',
   "Piezas únicas, estado de cada prenda, drops y fotos como editorial. Construido desde adentro de una tienda real, no genérico.": "One-of-a-kind pieces, condition of every garment, drops and editorial photos. Built from inside a real store, not generic.",
-  "DROPS — A LA HORA EXACTA": "DROPS — ON THE EXACT HOUR",
-  "Drop-ready.": "Drop-ready.",
+  'Listo para drops': 'Ready for drops',
   "Landing page a la medida": "Custom landing page",
   "Una vitrina para tu tienda: tus fotos, tu estilo y un botón directo a WhatsApp o Instagram. Diseño propio, sin plantillas recicladas.": "A storefront for your shop: your photos, your style and a direct button to WhatsApp or Instagram. Original design, no recycled templates.",
-  "UI/UX": "UI/UX",
-  "Diseño responsive": "Responsive design",
-  "SEO": "SEO",
   "Se puede pedir sola": "Available on its own",
   "Se puede pedir solo": "Available on its own",
   "Panel admin + inventario": "Admin panel + inventory",
   "En segunda mano cada prenda es única. Súbela con fotos, talla, estado y precio, y márcala como vendida en un clic. Hecho para tu equipo, sin plugins.": "In second-hand, every garment is unique. Upload it with photos, size, condition and price, and mark it sold in one click. Built for your team, no plugins.",
-  "Piezas únicas": "One-of-a-kind pieces",
   "¿Las dos? También. Lo definimos juntos en la reunión.": "Both? Sure. We define it together in the meeting.",
-  "DEMO · DATOS DE EJEMPLO": "DEMO · SAMPLE DATA",
-  "Sin sprints rígidos ni rituales. Tres momentos, ritmo orgánico, decisiones tomadas en llamada — no en tickets.": "No rigid sprints or rituals. Three moments, an organic pace, decisions made on a call — not in tickets.",
-  "Para tiendas de segunda mano": "For second-hand stores",
-  "Clothing Engine.": "Clothing Engine.",
+  'Demo · datos de ejemplo': 'Demo · sample data',
+  "Tres pasos. Las decisiones se toman en una llamada, no por tickets.": "Three steps. Decisions get made on a call, not in tickets.",
   "Somos dos estudiantes de ingeniería.": "We are two engineering students.",
   "estudia Ingeniería en Computación en el Tecnológico de Costa Rica (TEC).": "studies Computer Engineering at the Costa Rica Institute of Technology (TEC).",
   "estudia Ingeniería en Sistemas y es dueño de": "studies Systems Engineering and owns",
   ", una tienda de ropa de segunda mano: conoce el negocio desde adentro.": ", a second-hand clothing store, so the business is known from the inside.",
   "Sin cuentas nuevas ni procesos corporativos: hablas directo con quienes construyen tu sistema.": "No account managers or corporate processes: you talk directly to the people who build your system.",
-  "PREGUNTAS FRECUENTES": "FREQUENTLY ASKED QUESTIONS",
-  "Antes de escribirnos.": "Before you write to us.",
+  'Antes de escribirnos': 'Before you write to us',
   "¿Cuánto cuesta?": "How much does it cost?",
   "Depende de lo que necesites: una landing, un panel admin o ambos, y qué tan grande es tu catálogo. Lo vemos en una reunión gratis y después te enviamos una cotización.": "It depends on what you need: a landing page, an admin panel or both, and how large your catalog is. We go over it in a free meeting and then send you a quote.",
   "¿Puedo pedir solo una de las dos cosas?": "Can I order just one of the two?",
@@ -153,7 +116,7 @@ const TIQ_EN = {
   "Agenda una reunión gratis: conversamos sobre tu tienda y te decimos qué haríamos y cuánto costaría.": "Book a free meeting: we talk about your store and tell you what we'd build and what it would cost.",
   'Saltar al contenido': 'Skip to content',
   /* ===== Before / after ===== */
-  'Del DM a tu tienda.': 'From DMs to your store.',
+  'Del DM a tu tienda': 'From DMs to your store',
   'Arrastra la línea para comparar. Lo que hoy te preguntan uno por uno, en tu tienda ya está a la vista: precio, talla y si sigue disponible.': 'Drag the line to compare. What customers ask you one by one today is already in plain view in your store: price, size and whether it is still available.',
   'Hoy · por mensaje': 'Today · by DM',
   '23 sin leer': '23 unread',
@@ -168,8 +131,7 @@ const TIQ_EN = {
   /* ===== Panel demo, founders, values ===== */
   "Hablas con": "You talk to",
   "quien programa": "who writes the code",
-  "EL PANEL ADMIN": "THE ADMIN PANEL",
-  "Tu tienda, desde adentro.": "Your store, from the inside.",
+  'Tu tienda, desde adentro': 'Your store, from the inside',
   "Así se ve un panel hecho para segunda mano. Baja para recorrer cinco vistas.": "This is what a panel built for second-hand looks like. Scroll to go through five views.",
   "Cada prenda es única: talla, estado y precio en una sola fila. Cuando se vende, se marca y desaparece de la tienda. Nadie vende lo que ya no existe.": "Every garment is unique: size, condition and price in a single row. Once sold, it's marked and leaves the store. Nobody sells what no longer exists.",
   "Programas el lanzamiento y las piezas se publican a la hora exacta. Tus clientes llegan avisados, sin refrescar la página.": "You schedule the launch and the pieces go live at the exact time. Your customers arrive notified, no page refreshing.",

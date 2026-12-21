@@ -1,24 +1,4 @@
-/* ========================================================================
-   ADVANCED EFFECTS
-   ======================================================================== */
 
-/* --- Liquid canvas --- */
-.liquid-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  filter: blur(28px) contrast(16);
-  opacity: 0.85;
-  mix-blend-mode: screen;
-  z-index: 1;
-}
-.liquid-canvas.liquid-light {
-  mix-blend-mode: multiply;
-  opacity: 0.5;
-  filter: blur(28px) contrast(14);
-}
 
 /* --- Custom cursor --- */
 body.cursor-on, body.cursor-on a, body.cursor-on button, body.cursor-on [data-hover] { cursor: none; }

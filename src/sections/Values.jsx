@@ -36,7 +36,7 @@ export function Values() {
   return (
     <section className="values" aria-labelledby="values-title">
       <h2 id="values-title" className="values-title">
-        {['Cada prenda', 'merece una', 'segunda vida.'].map((l) => (
+        {['Cada prenda', 'merece una', 'segunda vida'].map((l) => (
           <span key={l} className="values-line"><span>{T(l)}</span></span>
         ))}
       </h2>

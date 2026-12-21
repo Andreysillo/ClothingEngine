@@ -104,9 +104,7 @@
 .pill.lang-toggle {
   gap: 5px;
   padding: 0 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
 }
 .pill.lang-toggle span { transition: color .25s ease, opacity .25s ease; }
 .pill.lang-toggle .lang-sep { opacity: 0.4; font-weight: 400; }
@@ -149,7 +147,7 @@
 .menu-link {
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-size: clamp(32px, 5.5vw, 64px);
   line-height: 1;
   color: #fff;
@@ -180,10 +178,7 @@
   display: flex;
   justify-content: space-between;
   color: var(--n-600);
-  font-size: 11px;
-  font-family: 'JetBrains Mono', monospace;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size: 13px;
 }
 
 @media (max-width: 600px) {

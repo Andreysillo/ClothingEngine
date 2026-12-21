@@ -43,19 +43,12 @@ export default function App() {
 
   // Apply settings
   useEffect(() => {
-    document.body.classList.toggle('no-fp', !t.showFloatingPaths);
     document.body.classList.toggle('no-cursor', !t.customCursor);
     // Only hide native cursor when user has a fine pointer
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     document.body.classList.toggle('cursor-on', t.customCursor && fine && !prefersReducedMotion());
-  }, [t.showFloatingPaths, t.customCursor]);
+  }, [t.customCursor]);
 
-  // hero treatment swap
-  useEffect(() => {
-    const bg = document.querySelector('.hero-bg');
-    if (!bg) return;
-    bg.dataset.treatment = t.heroTreatment;
-  }, [t.heroTreatment]);
 
   return (
     <>
@@ -91,8 +84,6 @@ export default function App() {
 
       <Process audio={audio}/>
 
-      <Marquee variant="gray" reverse speed={t.marqueeSpeed}
-               items={['Todo en uno','Sistema nativo','Alta seguridad','Para tiendas de segunda mano','Tu problema nuestro problema','Clothing Engine.']}/>
 
       <Curtain>
         <About/>

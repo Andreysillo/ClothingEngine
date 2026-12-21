@@ -34,8 +34,7 @@ html { scroll-behavior: smooth; }
   width: 84vw;
   max-width: 1200px;
   height: 72vh;
-  background: #0a0a0a;
-  border: 1px solid #1a1a1a;
+  background: #141414;   /* separates from the black page by fill, no border */
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -43,28 +42,19 @@ html { scroll-behavior: smooth; }
   position: relative;
   overflow: hidden;
 }
-.hscroll-slide.alt { background: #fff; color: #000; border-color: var(--n-200); }
-.hscroll-slide-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  color: var(--n-500);
-}
-.hscroll-slide.alt .hscroll-slide-num { color: var(--n-500); }
+.hscroll-slide.alt { background: #fff; color: #000; }
+/* The intro is plain text on the page, not another card. */
+.hscroll-slide.manifesto-intro { background: none; justify-content: center; padding-inline: 0 24px; }
+
 .hscroll-slide-title {
   font-size: clamp(48px, 8vw, 140px);
   font-weight: 900;
   text-transform: uppercase;
   line-height: 0.88;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.hscroll-slide-body {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-}
+
 .hscroll-slide-desc {
   font-size: 16px;
   max-width: 380px;
@@ -72,18 +62,6 @@ html { scroll-behavior: smooth; }
   line-height: 1.5;
 }
 .hscroll-slide.alt .hscroll-slide-desc { color: var(--n-600); }
-.hscroll-slide-side {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--n-500);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  position: absolute;
-  right: 24px;
-  top: 56px;
-}
 
 /* Manifesto: narrower slides on wide screens so the pin lasts ~2.5 screens, not 5. */
 @media (min-width: 900px) {
@@ -159,7 +137,7 @@ html { scroll-behavior: smooth; }
   font-size: clamp(28px, 4vw, 56px);
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 0.95;
   margin-bottom: 16px;
 }
@@ -168,22 +146,6 @@ html { scroll-behavior: smooth; }
   font-size: 16px;
   line-height: 1.55;
   max-width: 420px;
-}
-.scrolly-step .step-num {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  color: var(--n-500);
-  margin-bottom: 18px;
-  text-transform: uppercase;
-}
-.scrolly-step .step-num::before {
-  content: '';
-  width: 24px; height: 1px;
-  background: currentColor;
 }
 
 @media (max-width: 880px) {
