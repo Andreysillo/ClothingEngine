@@ -3,7 +3,7 @@ import * as Icons from './Icons';
 import { T } from '../i18n';
 
 /* ===== NAV ===== */
-export const Nav = ({ muted, onToggleMute, onOpenMenu, lang, onToggleLang, audio }) => {
+export const Nav = ({ muted, onToggleMute, onOpenMenu, lang, onToggleLang, audio, inert }) => {
   // Scroll-aware header: transparent over the hero, then condenses into a
   // solid adaptive bar so the logo + controls stay legible over ANY section
   // (the page alternates dark/light backgrounds). Always visible.
@@ -19,8 +19,8 @@ export const Nav = ({ muted, onToggleMute, onOpenMenu, lang, onToggleLang, audio
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   return (
-    <nav className={`nav${scrolled ? ' scrolled' : ''}`}>
-      <div className="nav-brand">Clothing Engine.</div>
+    <nav className={`nav${scrolled ? ' scrolled' : ''}`} inert={inert}>
+      <a className="nav-brand" href="#top" onMouseEnter={audio.hover} onClick={audio.click}>Clothing Engine.</a>
       <div className="nav-actions">
         <button className="pill ghost lang-toggle"
                 onMouseEnter={audio.hover} onClick={onToggleLang}

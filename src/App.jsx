@@ -61,10 +61,11 @@ export default function App() {
            onOpenMenu={() => setMenuOpen(true)}
            lang={lang}
            onToggleLang={toggleLang}
-           audio={audio}/>
+           audio={audio}
+           inert={menuOpen}/>
       <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} audio={audio}/>
 
-      <main id="main">
+      <main id="main" inert={menuOpen}>
       <Hero audio={audio}/>
 
       <Marquee variant="light" speed={18}

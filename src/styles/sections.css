@@ -90,6 +90,7 @@
   color: var(--n-600);
 }
 .services-both a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -97,4 +98,5 @@
   font-weight: 600;
   border-bottom: 1px solid currentColor;
 }
+.services-both a::after { content: ''; position: absolute; inset: -12px 0; }   /* 21px link, 45px to tap */
 

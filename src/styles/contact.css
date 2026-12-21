@@ -41,7 +41,7 @@
   transition: background-color .3s cubic-bezier(.2,.7,.2,1), color .3s cubic-bezier(.2,.7,.2,1), scale .15s ease-out;
   cursor: pointer;
 }
-.contact-pill:hover { background: #fff; color: #000; }
+.contact-pill:hover { background: #fff; color: #000; transition-duration: .12s, .12s, .15s; }
 .contact-pill .dot {
   width: 6px; height: 6px; border-radius: 50%; background: currentColor;
   opacity: 0.6;
@@ -63,7 +63,7 @@
   margin-top: 40px;
 }
 .contact-pills { margin-top: 24px; }
-.contact-pill { padding: 12px 22px; font-size: 12px; border-color: rgba(255,255,255,0.3); }
+.contact-pill { padding: 13px 22px; font-size: 12px; border-color: rgba(255,255,255,0.3); }
 .contact-pill-sub {
   font-size: 13px;
   text-transform: none;

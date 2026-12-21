@@ -64,6 +64,14 @@
   transition: background-color .25s cubic-bezier(.2,.7,.2,1), color .25s cubic-bezier(.2,.7,.2,1), border-color .25s cubic-bezier(.2,.7,.2,1), scale .15s ease-out, translate .35s cubic-bezier(.2,.7,.2,1);
   white-space: nowrap;
   cursor: pointer;
+  position: relative;
+}
+/* 40px to look at, 44px to hit (inset counts from inside the 1px border). */
+.pill::after { content: ''; position: absolute; inset: -3px 0; }
+/* The arrow nudges toward where the link goes (secondary action). */
+a.pill > svg, .services-both a > svg { transition: translate .15s ease-out; }
+@media (hover: hover) {
+  a.pill:hover > svg, .services-both a:hover > svg { translate: 2px 2px; }
 }
 /* Hover in fast, out at the base speed. Order: bg, color, border, scale, translate. */
 .pill:hover { transition-duration: .12s, .12s, .12s, .15s, .35s; }
