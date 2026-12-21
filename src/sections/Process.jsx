@@ -7,17 +7,17 @@ import { T } from '../i18n';
 const PROCESS_STEPS = [
   {
     num: '01',
-    title: 'Reunión Inicial',
+    title: 'Reunión inicial',
     desc: 'Te escuchamos durante una hora. Sin formularios. Sin pitch. Aprendemos cómo opera tu marca antes de proponer cualquier cosa.',
   },
   {
     num: '02',
-    title: 'Prototipo & Diseño',
+    title: 'Prototipo y diseño',
     desc: 'Prototipos preliminares en tu mano antes del siguiente paso, iteramos contigo hasta que sientas que el producto es tuyo.',
   },
   {
     num: '03',
-    title: 'Entrega & Acompañamiento',
+    title: 'Entrega y acompañamiento',
     desc: 'No desaparecemos al lanzar. Te capacitamos, monitoreamos las primeras semanas y respondemos por WhatsApp.',
   },
 ];

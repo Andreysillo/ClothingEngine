@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useRef } from 'react';
 import * as Icons from './Icons';
 import { LangToggle } from './LangToggle';
 import { T } from '../i18n';
+import { YEAR } from '../config';
 
 export const MenuOverlay = ({ open, onClose, lang, onToggleLang }) => {
   const links = [
@@ -36,7 +37,7 @@ export const MenuOverlay = ({ open, onClose, lang, onToggleLang }) => {
         </a>
       ))}
       <div className="menu-meta">
-        <span>Clothing Engine © 2026</span>
+        <span>Clothing Engine © {YEAR}</span>
         {/* the nav hides the toggle on phones, so it lives here too */}
         <LangToggle lang={lang} onToggle={onToggleLang}/>
       </div>

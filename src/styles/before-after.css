@@ -109,5 +109,6 @@
 
 @media (max-width: 600px) {
   .ba-name small { display: none; }
+  .ba-name { white-space: normal; line-height: 1.2; }   /* two lines instead of "Chaqueta De…" */
   .ba-bubble { font-size: 14px; max-width: 85%; }
 }

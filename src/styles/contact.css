@@ -70,3 +70,8 @@
   opacity: 0.7;
 }
 .contact-pill:focus-visible, .contact-cta:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+/* Small phones: the email pill is wider than the screen with the wide tracking. */
+@media (max-width: 400px) {
+  .contact-pill { padding: 13px 16px; letter-spacing: 0.08em; gap: 8px; }
+  .contact-content .section-title { font-size: 14vw; }   /* HAGÁMOSLO fits at 320px */
+}

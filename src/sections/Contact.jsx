@@ -1,5 +1,5 @@
 import * as Icons from '../components/Icons';
-import { CONTACT, whatsappLink } from '../config';
+import { CONTACT, YEAR, whatsappLink } from '../config';
 import { T } from '../i18n';
 
 export function Contact() {
@@ -36,7 +36,7 @@ export function Contact() {
       </div>
 
       <div className="footer" style={{ marginTop: 140 }}>
-        <span>Clothing Engine © 2026</span>
+        <span>Clothing Engine © {YEAR}</span>
       </div>
     </section>
   );

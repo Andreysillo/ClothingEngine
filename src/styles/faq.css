@@ -6,7 +6,7 @@
   align-items: start;
 }
 .faq-grid .section-header { margin-bottom: 0; position: sticky; top: 120px; }
-.faq .section-title.smaller { font-size: clamp(40px, 5.6vw, 88px); }
+.faq .section-title.smaller { font-size: clamp(40px, 4.6vw, 88px); }   /* ESCRIBIRNOS fits its column at 1024px */
 
 .faq-list { border-top: 1px solid var(--n-800); }
 .faq-item { border-bottom: 1px solid var(--n-800); }

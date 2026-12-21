@@ -24,6 +24,11 @@
 .section-title.smaller {
   font-size: clamp(40px, 7.5vw, 112px);
 }
+/* Small phones: the clamp minimums made HAGÁMOSLO and CONSTRUIMOS wider than 320px. */
+@media (max-width: 400px) {
+  .section-title { font-size: 12.5vw; }
+  .section-title.smaller { font-size: 10.5vw; }
+}
 .section-subtitle {
   margin-top: 32px;
   font-size: clamp(16px, 1.6vw, 22px);

@@ -55,7 +55,7 @@
   left: 0; right: 0; bottom: 0;
   z-index: 3;
   overflow: hidden;   /* the words rise out of this mask on load */
-  padding: 0 1.2vw;
+  padding: 0 1.2vw 88px;   /* clears the fixed menu dock (56px + 20px) */
   font-weight: 600;
   font-size: 14vw;   /* "clothing engine." fills the width (measured: no overflow at 1440) */
   line-height: 1;

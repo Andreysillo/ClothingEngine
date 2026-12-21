@@ -13,3 +13,6 @@ export const CONTACT = {
 
 export const whatsappLink = (text) =>
   `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+
+// Footer year, read once on load (no hardcoded 2026 going stale).
+export const YEAR = new Date().getFullYear();

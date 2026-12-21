@@ -36,13 +36,13 @@ const TIQ_EN = {
 
   /* ===== Process ===== */
   'Cómo trabajamos': 'How we work',
-  'Reunión Inicial': 'Kickoff Meeting',
+  'Reunión inicial': 'Kickoff meeting',
   'Te escuchamos durante una hora. Sin formularios. Sin pitch. Aprendemos cómo opera tu marca antes de proponer cualquier cosa.':
     'We listen for an hour. No forms. No pitch. We learn how your brand operates before proposing anything.',
-  'Prototipo & Diseño': 'Prototype & Design',
+  'Prototipo y diseño': 'Prototype and design',
   'Prototipos preliminares en tu mano antes del siguiente paso, iteramos contigo hasta que sientas que el producto es tuyo.':
     'Preliminary prototypes in your hand before the next step — we iterate with you until the product feels yours.',
-  'Entrega & Acompañamiento': 'Delivery & Support',
+  'Entrega y acompañamiento': 'Delivery and support',
   'No desaparecemos al lanzar. Te capacitamos, monitoreamos las primeras semanas y respondemos por WhatsApp.':
     "We don't vanish at launch. We train you, monitor the first weeks and answer on WhatsApp.",
   '¿Listo para empezar? Una llamada de 60 minutos es suficiente.':
