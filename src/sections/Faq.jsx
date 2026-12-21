@@ -15,7 +15,7 @@ const QUESTIONS = [
   },
   {
     q: '¿Qué pasa después de la entrega?',
-    a: 'Te capacitamos, monitoreamos las primeras semanas y respondemos por WhatsApp.',
+    a: 'Te dejamos todo funcionando y te enseñamos a usarlo, por ejemplo a subir prendas y marcarlas como vendidas. Si algo falla o quieres un cambio, nos escribes por WhatsApp y respondemos en menos de 24 horas.',
   },
 ];
 

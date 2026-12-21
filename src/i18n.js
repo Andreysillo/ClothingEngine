@@ -47,7 +47,6 @@ const TIQ_EN = {
     "We don't vanish at launch. We train you, monitor the first weeks and answer on WhatsApp.",
   '¿Listo para empezar? Una llamada de 60 minutos es suficiente.':
     'Ready to start? A 60-minute call is enough.',
-  'INICIAR PROYECTO': 'START PROJECT',
 
   /* ===== El Panel ===== */
   'Inventario que respira': 'Inventory that breathes',
@@ -100,12 +99,14 @@ const TIQ_EN = {
   "¿Qué necesito tener listo?": "What do I need to have ready?",
   "Tu logo, fotos de algunas prendas y una idea de cómo vendes hoy: Instagram, WhatsApp o tienda física. Si te falta algo, lo resolvemos juntos.": "Your logo, photos of a few garments and an idea of how you sell today: Instagram, WhatsApp or a physical store. If something is missing, we sort it out together.",
   "¿Qué pasa después de la entrega?": "What happens after delivery?",
-  "Te capacitamos, monitoreamos las primeras semanas y respondemos por WhatsApp.": "We train you, monitor the first weeks and answer on WhatsApp.",
+  "Te dejamos todo funcionando y te enseñamos a usarlo, por ejemplo a subir prendas y marcarlas como vendidas. Si algo falla o quieres un cambio, nos escribes por WhatsApp y respondemos en menos de 24 horas.": "We leave everything running and show you how to use it, for example how to upload garments and mark them as sold. If something breaks or you want a change, message us on WhatsApp and we reply in under 24 hours.",
   "Hola, quiero agendar una reunión gratis para mi tienda.": "Hi, I'd like to book a free meeting for my store.",
   "Agenda una reunión gratis: conversamos sobre tu tienda y te decimos qué haríamos y cuánto costaría.": "Book a free meeting: we talk about your store and tell you what we'd build and what it would cost.",
   'Saltar al contenido': 'Skip to content',
-  'Agendar reunión': 'Book a meeting',
-  'Gratis · respondemos en menos de 24 h': 'Free · we reply in under 24 h',
+  'Respondemos en menos de 24 h': 'We reply in under 24 h',
+  'Ejemplo': 'Example',
+  'Principios': 'Principles',
+  'Panel': 'Panel',
   'Inicio': 'Home',
   'Cerrar': 'Close',
   /* ===== Before / after ===== */

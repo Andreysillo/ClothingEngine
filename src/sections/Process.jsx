@@ -69,7 +69,7 @@ export function Process() {
           <div className="process-cta-text">{T('¿Listo para empezar? Una llamada de 60 minutos es suficiente.')}</div>
           <Magnetic strength={0.06}>
             <a href="#contact" className="pill solid">
-              {T('INICIAR PROYECTO')} <Icons.ArrowDR size={12}/>
+              {T('AGENDAR REUNIÓN GRATIS')} <Icons.ArrowDR size={12}/>
             </a>
           </Magnetic>
         </div>

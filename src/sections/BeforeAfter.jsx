@@ -17,7 +17,7 @@ export function BeforeAfter() {
   // Written straight to a CSS variable: dragging never re-renders React.
   const move = (e) => ref.current.style.setProperty('--p', e.target.value);
   return (
-    <section className="section light ba-section" aria-labelledby="ba-title">
+    <section className="section light ba-section" id="example" aria-labelledby="ba-title">
       <div className="container">
         <div className="section-header">
           <h2 id="ba-title" className="section-title smaller">{T('Del DM a tu tienda')}</h2>

@@ -53,7 +53,7 @@ export function Manifesto() {
   }, []);
 
   return (
-    <div ref={wrapRef}>
+    <div ref={wrapRef} id="principles">
       <HorizontalScroll extraVh={0}>
         <div className="hscroll-slide manifesto-intro">
           <div>
