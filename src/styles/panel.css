@@ -46,13 +46,23 @@
 .pd-body { display: grid; grid-template-columns: 150px 1fr; min-height: 380px; }
 
 .pd-nav {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
   padding: 14px 10px;
   border-right: 1px solid var(--n-800);
 }
+.pd-nav-pill {
+  position: absolute;
+  top: 0; left: 0;
+  border-radius: 8px;
+  background: #fff;
+  transform-origin: 0 0;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
 .pd-nav-item {
+  position: relative;   /* above the pill */
   text-align: left;
   padding: 9px 12px;
   border-radius: 8px;
@@ -65,7 +75,7 @@
   transition: background-color .25s ease, color .25s ease, scale .15s ease-out;
 }
 .pd-nav-item:hover { color: #fff; }
-.pd-nav-item[aria-current] { background: #fff; color: #000; }
+.pd-nav-item[aria-current] { color: #000; }
 
 .pd-main {
   padding: 20px 22px 24px;

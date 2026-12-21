@@ -18,7 +18,7 @@ export const MenuOverlay = ({ open, onClose, audio }) => {
         <a key={l.href} className="menu-link" href={l.href}
            onMouseEnter={audio.hover}
            onClick={() => { audio.click(); onClose(); }}
-           style={{ transitionDelay: open ? `${i * 60}ms` : '0ms' }}>
+           style={{ '--i': i }}>
           {String(i+1).padStart(2,'0')} — {T(l.label)}
         </a>
       ))}

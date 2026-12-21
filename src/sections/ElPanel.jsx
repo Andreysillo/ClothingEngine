@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Scrollytell } from '../components/scroll/Scrollytell';
 import { prefersReducedMotion } from '../lib/scroll';
 import { T, Tdata } from '../i18n';
@@ -76,11 +76,41 @@ function goToStep(i) {
   window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 
+/* One white pill slides to the active view (pattern from transitions.dev "Tabs
+   sliding", rebuilt with transform only: translate to the button, scaleX to its
+   width). First placement and resizes jump; only view changes animate. */
+function useSlidingPill(active) {
+  const ref = useRef(null);
+  const placed = useRef(false);
+  useLayoutEffect(() => {
+    const nav = ref.current;
+    const pill = nav.firstElementChild;
+    const place = (animate) => {
+      const first = nav.children[1], btn = nav.children[active + 1];
+      pill.style.width = `${first.offsetWidth}px`;
+      pill.style.height = `${btn.offsetHeight}px`;
+      pill.style.transition = animate ? '' : 'none';
+      pill.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px) scaleX(${btn.offsetWidth / first.offsetWidth})`;
+      // Phones: the views are a scrolling row, so bring the active one into view.
+      if (animate && nav.scrollWidth > nav.clientWidth) {
+        nav.scrollTo({ left: btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      }
+    };
+    place(placed.current);
+    placed.current = true;
+    const ro = new ResizeObserver(() => place(false));
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [active]);
+  return ref;
+}
+
 function PanelDevice({ active }) {
   // Direction of the last change (1 = later view, -1 = earlier), so the view slides in from that side.
   const [prev, setPrev] = useState(active);
   const [dir, setDir] = useState(1);
   if (active !== prev) { setDir(active > prev ? 1 : -1); setPrev(active); }
+  const navRef = useSlidingPill(active);
   const s = STATES[active] || STATES[0];
   const max = s.chart ? Math.max(...s.chart) : 1;
   return (
@@ -92,7 +122,8 @@ function PanelDevice({ active }) {
       </div>
 
       <div className="pd-body">
-        <nav className="pd-nav" aria-label={T('Vistas del panel')}>
+        <nav className="pd-nav" ref={navRef} aria-label={T('Vistas del panel')}>
+          <span className="pd-nav-pill" aria-hidden="true"/>
           {STATES.map((st, i) => (
             <button type="button" key={st.key} className="pd-nav-item"
                     aria-current={active === i ? 'true' : undefined}

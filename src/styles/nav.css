@@ -65,6 +65,8 @@
   white-space: nowrap;
   cursor: pointer;
 }
+/* Hover in fast, out at the base speed. Order: bg, color, border, scale, translate. */
+.pill:hover { transition-duration: .12s, .12s, .12s, .15s, .35s; }
 .pill.ghost {
   border-color: rgba(255,255,255,0.22);
   color: #fff;
@@ -122,7 +124,7 @@
   transition: background-color .3s cubic-bezier(.2,.7,.2,1), color .3s cubic-bezier(.2,.7,.2,1), scale .15s ease-out, translate .35s cubic-bezier(.2,.7,.2,1);
   cursor: pointer;
 }
-.icon-btn:hover { background: currentColor; }
+.icon-btn:hover { background: currentColor; transition-duration: .12s, .12s, .15s, .35s; }
 /* Press feedback: a small dip, never from or to 0. */
 .pill:active, .icon-btn:active, .contact-pill:active, .pd-nav-item:active { scale: 0.97; }
 .icon-btn:hover svg { color: var(--black); }
@@ -139,10 +141,11 @@
   align-items: center;
   gap: 24px;
   opacity: 0;
+  visibility: hidden;   /* closed menu leaves the tab order */
   pointer-events: none;
-  transition: opacity .4s ease;
+  transition: opacity .2s ease, visibility 0s .2s;   /* exit faster than enter */
 }
-.menu-overlay.open { opacity: 1; pointer-events: auto; }
+.menu-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .4s ease; }
 .menu-link {
   font-weight: 900;
   text-transform: uppercase;
@@ -150,8 +153,18 @@
   font-size: clamp(32px, 5.5vw, 64px);
   line-height: 1;
   color: #fff;
-  transition: color .3s ease, transform .3s ease;
+  opacity: 0;
+  translate: 0 24px;
+  transition: color .3s ease, transform .3s ease, opacity .15s ease, translate .15s ease;
   cursor: pointer;
+}
+/* Links rise one after another on open (pattern from transitions.dev "Texts reveal").
+   The delay sits only on opacity/translate, so hover colour stays instant. */
+.menu-overlay.open .menu-link {
+  opacity: 1;
+  translate: 0 0;
+  transition: color .3s ease, transform .3s ease, opacity .4s ease, translate .5s cubic-bezier(.2,.7,.2,1);
+  transition-delay: 0s, 0s, calc(80ms + var(--i) * 50ms), calc(80ms + var(--i) * 50ms);
 }
 .menu-link:hover { color: var(--n-500); transform: translateX(8px); }
 .menu-close {
