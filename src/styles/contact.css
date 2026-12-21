@@ -90,7 +90,7 @@
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: #fff;
-  transition: background-color .3s cubic-bezier(.2,.7,.2,1), color .3s cubic-bezier(.2,.7,.2,1);
+  transition: background-color .3s cubic-bezier(.2,.7,.2,1), color .3s cubic-bezier(.2,.7,.2,1), scale .15s ease-out;
   cursor: pointer;
 }
 .contact-pill:hover { background: #fff; color: #000; }

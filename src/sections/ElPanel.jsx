@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Scrollytell } from '../components/scroll/Scrollytell';
 import { prefersReducedMotion } from '../lib/scroll';
 import { T, Tdata } from '../i18n';
@@ -76,6 +77,10 @@ function goToStep(i) {
 }
 
 function PanelDevice({ active }) {
+  // Direction of the last change (1 = later view, -1 = earlier), so the view slides in from that side.
+  const [prev, setPrev] = useState(active);
+  const [dir, setDir] = useState(1);
+  if (active !== prev) { setDir(active > prev ? 1 : -1); setPrev(active); }
   const s = STATES[active] || STATES[0];
   const max = s.chart ? Math.max(...s.chart) : 1;
   return (
@@ -97,7 +102,7 @@ function PanelDevice({ active }) {
           ))}
         </nav>
 
-        <div className="pd-main" key={s.key}>
+        <div className="pd-main" key={s.key} style={{ '--dir': dir }}>
           <div className="pd-head">
             <span className="pd-title">{T(s.nav)}</span>
             <span className="pd-live">{T('En vivo')}</span>

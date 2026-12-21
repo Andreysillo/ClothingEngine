@@ -62,7 +62,7 @@
   background: none;
   border: 0;
   cursor: pointer;
-  transition: background-color .25s ease, color .25s ease;
+  transition: background-color .25s ease, color .25s ease, scale .15s ease-out;
 }
 .pd-nav-item:hover { color: #fff; }
 .pd-nav-item[aria-current] { background: #fff; color: #000; }
@@ -74,7 +74,10 @@
   gap: 18px;
   animation: pdIn .45s cubic-bezier(.2,.7,.2,1);
 }
-@keyframes pdIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pdIn { from { opacity: 0; transform: translateY(calc(var(--dir, 1) * 16px)); } }
+/* phones: the view list is a horizontal row, so the slide is horizontal too */
+@keyframes pdInX { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 24px)); } }
+@media (max-width: 880px) { .pd-main { animation-name: pdInX; } }
 
 .pd-head { display: flex; align-items: center; justify-content: space-between; }
 .pd-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }

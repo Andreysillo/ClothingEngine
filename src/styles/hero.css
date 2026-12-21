@@ -120,7 +120,7 @@
   border: 1px solid rgba(255,255,255,0.14);
   background: rgba(255,255,255,0.025);
   backdrop-filter: blur(10px);
-  transition: border-color .35s ease, background .35s ease, gap .35s cubic-bezier(.2,.7,.2,1), padding .35s cubic-bezier(.2,.7,.2,1);
+  transition: border-color .35s ease, background .35s ease;
   position: relative;
 }
 .cta-cluster::before {
@@ -132,18 +132,18 @@
   width: 1px;
   height: 22px;
   background: rgba(255,255,255,0.12);
-  transition: background .35s ease, height .35s ease;
+  transition: background .35s ease, scale .35s ease;
 }
 .cta-cluster:hover {
   border-color: rgba(255,255,255,0.32);
   background: rgba(255,255,255,0.045);
-  gap: 38px;
-  padding-left: 12px;
-  padding-right: 14px;
 }
+/* the pair spreads apart on hover with translate, not gap/padding */
+.cta-cluster:hover .icon-btn { translate: -3px 0; }
+.cta-cluster:hover .pill { translate: 3px 0; }
 .cta-cluster:hover::before {
   background: rgba(255,255,255,0.22);
-  height: 26px;
+  scale: 1 1.18;
 }
 .cta-cluster .icon-btn {
   width: 44px; height: 44px;
@@ -225,7 +225,7 @@
   line-height: 1;
   color: #000;
   opacity: var(--logo);
-  scale: calc(0.86 + var(--logo) * 0.14);
+  scale: calc(0.95 + var(--logo) * 0.05);
   pointer-events: none;
 }
 

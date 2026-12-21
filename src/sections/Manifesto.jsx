@@ -54,7 +54,7 @@ export function Manifesto() {
       const total = wrap.offsetHeight - window.innerHeight;
       const passed = Math.min(Math.max(-rect.top, 0), total);
       const p = total > 0 ? passed / total : 0;
-      bar.style.width = `${p * 100}%`;
+      bar.style.transform = `scaleX(${p.toFixed(4)})`;
       // Only reveal the progress bar while the section is actually pinned
       // (filling the viewport) — not before you reach it.
       if (box) {
