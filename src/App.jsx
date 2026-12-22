@@ -8,7 +8,6 @@ import { SvgDefs } from './components/effects/SvgDefs';
 import { CustomCursor } from './components/effects/CustomCursor';
 import { Curtain } from './components/scroll/Curtain';
 import { Hero } from './sections/Hero';
-import { Manifesto } from './sections/Manifesto';
 import { Services } from './sections/Services';
 import { ElPanel } from './sections/ElPanel';
 import { Process } from './sections/Process';
@@ -61,8 +60,6 @@ export default function App() {
       <Values/>
 
       <BeforeAfter/>
-
-      <Manifesto/>
 
       <Curtain>
         <Services/>

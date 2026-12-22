@@ -5,7 +5,7 @@ import { T } from '../i18n';
 
 // Section ids → the small "you are here" label under the brand. Sections without an id keep the previous label.
 const SECTIONS = {
-  top: 'Inicio', example: 'Ejemplo', principles: 'Principios', services: 'Servicios', panel: 'Panel',
+  top: 'Inicio', example: 'Ejemplo', services: 'Servicios', panel: 'Panel',
   process: 'Proceso', about: 'Nosotros', faq: 'Preguntas', contact: 'Contacto',
 };
 

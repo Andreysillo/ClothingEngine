@@ -1,5 +1,6 @@
 import * as Icons from '../components/Icons';
 import { Tilt3D } from '../components/effects/Tilt3D';
+import { PROJECTS } from '../config';
 import { T } from '../i18n';
 
 /* ===== SERVICES ===== */
@@ -43,6 +44,26 @@ export function Services() {
             </Tilt3D>
           ))}
         </div>
+
+        {PROJECTS.map((w) => (
+          <article key={w.name} className="work">
+            <div className="work-frame">
+              <div className="work-bar" aria-hidden="true">
+                <i/><i/><i/>{w.url && <span>{new URL(w.url).host}</span>}
+              </div>
+              {w.image
+                ? <img src={w.image} alt={`${T('Página de')} ${w.name}`} width="1600" height="1000" loading="lazy" decoding="async"/>
+                : <div className="work-soon"><strong>{w.name}</strong><span>{T('En construcción')}</span></div>}
+            </div>
+            <div className="work-info">
+              <h3 className="work-name">{w.name}</h3>
+              <p className="work-desc">{T('La tienda de ropa vintage de Marcelo, uno de los fundadores. Su página es el primer proyecto con nuestro sistema.')}</p>
+              {w.url
+                ? <a className="work-link" href={w.url} target="_blank" rel="noopener noreferrer">{T('Ver la página')} <Icons.ArrowDR size={12}/></a>
+                : <p className="work-status">{T('Se publica pronto. El enlace aparece aquí cuando esté en línea.')}</p>}
+            </div>
+          </article>
+        ))}
 
         <p className="services-both">
           {T('¿Las dos? También. Lo definimos juntos en la reunión.')}{' '}

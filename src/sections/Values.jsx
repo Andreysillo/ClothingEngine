@@ -1,7 +1,6 @@
-import { JacketIndex } from '../components/jacket/JacketIndex';
 import { T } from '../i18n';
 
-/* White statement the hero window grows into, next to the jacket that works as the page index. */
+/* White statement the hero window grows into. */
 export function Values() {
   return (
     <section className="values" aria-labelledby="values-title">
@@ -15,8 +14,6 @@ export function Values() {
         {/* asterisk footnote, after clothing-network.de */}
         <p className="values-note">*{T('y cada tienda, una página que la venda.')}</p>
       </div>
-
-      <JacketIndex/>
     </section>
   );
 }

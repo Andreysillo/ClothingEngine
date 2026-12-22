@@ -13,26 +13,10 @@ const TIQ_EN = {
   'Proceso': 'Process',
   'Nosotros': 'About',
 
-  /* ===== Manifesto ===== */
-  'Cómo': 'How we',
-  'pensamos': 'think',
-  'Cuatro principios que aplican a cada proyecto, sin excepciones.':
-    'Four principles that apply to every project, no exceptions.',
-  'Cuenta regresiva, stock liberado a la hora exacta, paneles que aguantan tráfico real sin caerse.':
-    'Countdown, stock released at the exact hour, panels that handle real traffic without crashing.',
-  'Sin intermediarios': 'No middlemen',
-  'Pasarela directa a tu cuenta. Cero comisiones por venta. El dinero llega completo.':
-    'Payment gateway straight to your account. Zero commission per sale. The money arrives in full.',
-  'Humanos al teléfono': 'Humans on the phone',
-  'Sin tickets, sin chatbot. Respondemos en menos de 24 horas y hablas directo con quien escribió el código.':
-    'No tickets, no chatbot. We reply in under 24 hours, and you talk straight to the person who wrote the code.',
-
   /* ===== Services ===== */
   'Lo que construimos': 'What we build',
   'Dos productos. Sin plantillas, sin plugins inflados. Código propio para que tu tienda no dependa de nadie.':
     'Two products. No templates, no bloated plugins. Our own code so your store depends on no one.',
-
-  /* ===== Why / Orbital ===== */
 
   /* ===== Process ===== */
   'Cómo trabajamos': 'How we work',
@@ -70,9 +54,6 @@ const TIQ_EN = {
   "Cada prenda": "Every garment",
   "merece una": "deserves a",
   'segunda vida': 'second life',
-  'Hecho para segunda mano': 'Made for second-hand',
-  "Piezas únicas, estado de cada prenda, drops y fotos como editorial. Construido desde adentro de una tienda real, no genérico.": "One-of-a-kind pieces, condition of every garment, drops and editorial photos. Built from inside a real store, not generic.",
-  'Listo para drops': 'Ready for drops',
   "Landing page a la medida": "Custom landing page",
   "Una vitrina para tu tienda: tus fotos, tu estilo y un botón directo a WhatsApp o Instagram. Diseño propio, sin plantillas recicladas.": "A storefront for your shop: your photos, your style and a direct button to WhatsApp or Instagram. Original design, no recycled templates.",
   "Se puede pedir sola": "Available on its own",
@@ -101,21 +82,15 @@ const TIQ_EN = {
   'Saltar al contenido': 'Skip to content',
   'Respondemos en menos de 24 h': 'We reply in under 24 h',
   'Ejemplo': 'Example',
-  'Principios': 'Principles',
   'Panel': 'Panel',
   'Inicio': 'Home',
   'Cerrar': 'Close',
-  /* ===== Jacket index ===== */
-  'Cuello': 'Collar',
-  'Mangas': 'Sleeves',
-  'Bolsillo': 'Pocket',
-  'Bolsillos': 'Pockets',
-  'Parche': 'Patch',
-  'Cremallera': 'Zipper',
-  'Índice de la página': 'Page index',
-  'Cada parte de la chaqueta lleva a una sección.': 'Each part of the jacket takes you to a section.',
-  'Arrástrala para girarla.': 'Drag it to turn it.',
-  'Chaqueta de trabajo negra de los 90, con cuello de pana y un parche CE': 'Black 90s work jacket with a corduroy collar and a CE patch',
+  /* ===== Portfolio ===== */
+  'Página de': 'Website of',
+  'En construcción': 'Under construction',
+  'La tienda de ropa vintage de Marcelo, uno de los fundadores. Su página es el primer proyecto con nuestro sistema.': 'The vintage clothing store of Marcelo, one of our founders. Its website is the first project built with our system.',
+  'Ver la página': 'Visit the website',
+  'Se publica pronto. El enlace aparece aquí cuando esté en línea.': 'Launching soon. The link will appear here once it is live.',
   /* ===== Before / after ===== */
   'Del DM a tu tienda': 'From DMs to your store',
   'Arrastra la línea para comparar. Lo que hoy te preguntan uno por uno, en tu tienda ya está a la vista: precio, talla y si sigue disponible.': 'Drag the line to compare. What customers ask you one by one today is already in plain view in your store: price, size and whether it is still available.',

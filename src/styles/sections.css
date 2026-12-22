@@ -105,3 +105,46 @@
 }
 .services-both a::after { content: ''; position: absolute; inset: -12px 0; }   /* 21px link, 45px to tap */
 
+
+/* Portfolio: the real store's page in a browser frame, name and link beside it. */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--n-100);
+}
+@media (max-width: 880px) { .work { grid-template-columns: 1fr; } }
+.work-frame { background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,0.12); overflow: hidden; }
+.work-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding-inline: 12px; border-bottom: 1px solid var(--n-200); }
+.work-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--n-300); }
+.work-bar span { margin-inline: auto; font-size: 12px; color: var(--n-500); }
+.work-frame img, .work-soon { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.work-soon {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: #000;
+  color: #fff;
+}
+.work-soon strong { font-size: clamp(24px, 4vw, 56px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9; text-align: center; }
+.work-soon span { font-size: 13px; color: var(--n-400); }
+.work-info { display: grid; gap: 16px; align-content: center; }
+.work-name { font-size: clamp(28px, 3.2vw, 44px); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.05; }
+.work-desc { font-size: 16px; line-height: 1.55; color: var(--n-600); max-width: 42ch; }
+.work-status { font-size: 14px; color: var(--n-500); }
+.work-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  background: #000;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+}

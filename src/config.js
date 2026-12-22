@@ -17,7 +17,7 @@ export const whatsappLink = (text) =>
 // Footer year, read once on load (no hardcoded 2026 going stale).
 export const YEAR = new Date().getFullYear();
 
-// Page index: the menu and the jacket list the same sections, in page order, with the same names.
+// Page index: the menu lists the sections, in page order, with the same names.
 export const PAGE_INDEX = [
   { label: 'Inicio', href: '#top' },
   { label: 'Servicios', href: '#services' },
@@ -25,4 +25,10 @@ export const PAGE_INDEX = [
   { label: 'Nosotros', href: '#about' },
   { label: 'Preguntas', href: '#faq' },
   { label: 'Agendar reunión gratis', href: '#contact' },
+];
+
+// Trabajos en "Lo que construimos". Cuando la página esté en línea: poner url y una captura
+// 16:10 en public/work/ (ej. image: '/work/abstract-vintage.webp'). Sin url, sale "En construcción".
+export const PROJECTS = [
+  { name: 'Abstract Vintage', url: null, image: null },
 ];
