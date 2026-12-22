@@ -2,16 +2,9 @@ import { useEffect, useEffectEvent, useRef } from 'react';
 import * as Icons from './Icons';
 import { LangToggle } from './LangToggle';
 import { T } from '../i18n';
-import { YEAR } from '../config';
+import { PAGE_INDEX, YEAR } from '../config';
 
 export const MenuOverlay = ({ open, onClose, lang, onToggleLang }) => {
-  const links = [
-    { label: 'Servicios', href: '#services' },
-    { label: 'Proceso', href: '#process' },
-    { label: 'Nosotros', href: '#about' },
-    { label: 'Preguntas', href: '#faq' },
-    { label: 'Contacto', href: '#contact' },
-  ];
   const closeRef = useRef(null);
   const close = useEffectEvent(onClose);
   // Usual modal behaviour: focus moves in, Esc closes, focus returns to the opener.
@@ -31,7 +24,7 @@ export const MenuOverlay = ({ open, onClose, lang, onToggleLang }) => {
       <button ref={closeRef} className="pill ghost icon-only menu-close" onClick={onClose} aria-label={T('Cerrar')}>
         <Icons.X size={16}/>
       </button>
-      {links.map((l, i) => (
+      {PAGE_INDEX.map((l, i) => (
         <a key={l.href} className="menu-link" href={l.href} onClick={onClose} style={{ '--i': i }}>
           {T(l.label)}
         </a>

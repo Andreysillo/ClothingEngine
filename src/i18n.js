@@ -107,13 +107,14 @@ const TIQ_EN = {
   'Cerrar': 'Close',
   /* ===== Jacket index ===== */
   'Cuello': 'Collar',
-  'Etiqueta': 'Label',
   'Mangas': 'Sleeves',
-  'Forro': 'Lining',
+  'Bolsillo': 'Pocket',
+  'Bolsillos': 'Pockets',
   'Parche': 'Patch',
   'Cremallera': 'Zipper',
   'Índice de la página': 'Page index',
   'Cada parte de la chaqueta lleva a una sección.': 'Each part of the jacket takes you to a section.',
+  'Arrástrala para girarla.': 'Drag it to turn it.',
   'Chaqueta de trabajo negra de los 90, con cuello de pana y un parche CE': 'Black 90s work jacket with a corduroy collar and a CE patch',
   /* ===== Before / after ===== */
   'Del DM a tu tienda': 'From DMs to your store',

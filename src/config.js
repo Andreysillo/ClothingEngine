@@ -16,3 +16,13 @@ export const whatsappLink = (text) =>
 
 // Footer year, read once on load (no hardcoded 2026 going stale).
 export const YEAR = new Date().getFullYear();
+
+// Page index: the menu and the jacket list the same sections, in page order, with the same names.
+export const PAGE_INDEX = [
+  { label: 'Inicio', href: '#top' },
+  { label: 'Servicios', href: '#services' },
+  { label: 'Proceso', href: '#process' },
+  { label: 'Nosotros', href: '#about' },
+  { label: 'Preguntas', href: '#faq' },
+  { label: 'Agendar reunión gratis', href: '#contact' },
+];

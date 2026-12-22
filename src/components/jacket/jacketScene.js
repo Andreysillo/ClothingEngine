@@ -11,6 +11,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const FOV = 30;
 const DIST = 4;
+const ASPECT = 1;   // square stage (see values.css)
 
 // Woven "CE" label: cream ground, stitched edge, Inter 900 (loaded by the caller).
 function makePatch(renderer) {
@@ -38,7 +39,7 @@ function makePatch(renderer) {
 /**
  * @param {HTMLCanvasElement} canvas
  * @param {string} url GLB file
- * @param {{x:number, y:number}} patch where the patch sits in the front view, in % of the 3:4 stage
+ * @param {{x:number, y:number}} patch where the patch sits in the front view, in % of the stage
  */
 export async function createJacketScene(canvas, url, patch) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -55,17 +56,17 @@ export async function createJacketScene(canvas, url, patch) {
   key.position.set(-1.5, 2, 3);   // one light direction, top left, like the hero photo
   scene.add(key);
 
-  const camera = new PerspectiveCamera(FOV, 3 / 4, 0.1, 20);
+  const camera = new PerspectiveCamera(FOV, ASPECT, 0.1, 20);
   camera.position.set(0, 0, DIST);
 
   const { scene: model } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url);
 
-  // Centre it and fit it in the frame at every angle (the diagonal covers the turn).
+  // Centre it and fit it in the frame at every angle (the diagonal covers a full turn when dragged).
   const box = new Box3().setFromObject(model);
   const size = box.getSize(new Vector3());
   const centre = box.getCenter(new Vector3());
   const viewH = 2 * DIST * Math.tan((FOV * Math.PI) / 360);
-  const s = Math.min((0.84 * viewH) / size.y, (0.92 * viewH * 0.75) / Math.hypot(size.x, size.z));
+  const s = Math.min((0.86 * viewH) / size.y, (0.94 * viewH * ASPECT) / Math.hypot(size.x, size.z));
   model.scale.setScalar(s);
   model.position.copy(centre).multiplyScalar(-s);
   const pivot = new Group();

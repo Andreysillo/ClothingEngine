@@ -23,11 +23,6 @@
 .values-star { position: absolute; top: -0.12em; right: -0.42em; font-size: 0.6em; }
 .values-note { font-size: clamp(15px, 1.25vw, 19px); font-weight: 500; color: var(--n-600); }
 
-/* Wide screens: title and jacket side by side, read as one idea (like the FAQ, a smaller title). */
-@media (min-width: 1100px) {
-  .values { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
-  .values-title { font-size: clamp(44px, 4.8vw, 92px); }
-}
 
 /* Scroll-driven reveal: the title lines rise out of their mask.
    Browsers without view timelines simply show the finished state. */
@@ -44,19 +39,17 @@
 }
 @keyframes values-rise { from { transform: translateY(105%); } }
 
-/* ===== Jacket index: a 3:4 stage (poster or 3D canvas), parts linked to sections.
+/* ===== Jacket index: a square stage (poster or 3D canvas), parts linked to sections.
    Labels sit in a column on each side, joined to their part by a thin line, like a garment spec sheet. ===== */
 .jacket {
   --col: clamp(70px, 13vw, 180px);   /* label column on each side of the stage */
   --gap: 3%;                         /* from the stage edge to a label, in % of the stage width */
   justify-self: center;
   width: 100%;
-  max-width: calc(min(560px, 66vh) + 2 * var(--col));
+  max-width: calc(min(760px, 78vh) + 2 * var(--col));   /* the title sits above, so the jacket gets the width */
   padding-inline: var(--col);
 }
-/* Two columns: narrower label columns, so the jacket keeps the space. */
-@media (min-width: 1100px) { .jacket { --col: clamp(70px, 9vw, 150px); } }
-.jacket-stage { position: relative; aspect-ratio: 3 / 4; }
+.jacket-stage { position: relative; aspect-ratio: 1; }   /* the jacket is about as wide as tall */
 /* Soft floor shadow so the jacket stands on the page instead of floating. */
 .jacket-stage::before {
   content: '';
@@ -75,7 +68,7 @@
 .jacket-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .jacket-lines line { stroke: var(--n-400); stroke-width: 1; vector-effect: non-scaling-stroke; }
 
-.jacket-parts { position: absolute; inset: 0; }
+.jacket-parts { position: absolute; inset: 0; pointer-events: none; }   /* the stage takes the drag; labels opt back in */
 /* Each link spans the stage so its dot and label can use stage percentages; only they take clicks. */
 .jacket-part { position: absolute; inset: 0; pointer-events: none; color: #000; }
 .jacket-part:focus-visible { outline: none; }
@@ -90,7 +83,7 @@
   box-shadow: 0 0 0 2px #000;   /* reads on the black canvas and on the white page */
 }
 /* The patch is its own button: no dot, the hit area covers the patch (44px minimum). */
-.jacket-part.patch .jacket-dot { width: 11%; height: 9%; min-width: 44px; min-height: 44px; background: none; box-shadow: none; border-radius: 6px; pointer-events: auto; }
+.jacket-part.patch .jacket-dot { width: 11%; height: 10%; min-width: 44px; min-height: 44px; background: none; box-shadow: none; border-radius: 6px; pointer-events: auto; }
 .jacket-label {
   position: absolute;
   top: calc(var(--ly) * 1%);
@@ -134,9 +127,17 @@
 .jacket:is(.is-front, :focus-within) .jacket-label { translate: 0 -50%; }
 .jacket-lines line { transition: opacity .15s ease; }
 
+/* Drag to turn (3D only): horizontal drags turn it, vertical swipes still scroll. Labels hide until it springs back. */
+.jacket.is-3d .jacket-stage { touch-action: pan-y; cursor: grab; }
+.jacket.is-dragging .jacket-stage { cursor: grabbing; }
+.jacket.is-dragging :is(.jacket-dot, .jacket-label, .jacket-lines line) { opacity: 0; pointer-events: none; transition: opacity .1s ease; }
+.jacket-hint-drag { display: none; }
+.jacket.is-3d .jacket-hint-drag { display: inline; }
+
 .jacket-hint { margin-top: 20px; text-align: center; font-size: clamp(14px, 1.1vw, 16px); color: var(--n-500); }
 
 @media (max-width: 400px) {
   .jacket { --col: 66px; }
   .jacket-label { font-size: 12px; }
+  .jacket-part.patch small { display: none; }   /* the patch shows what it is; the CTA already takes 3 lines */
 }
