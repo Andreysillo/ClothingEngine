@@ -1,11 +1,11 @@
-/* ===== VALUES — white statement (the hero window grows into it) + three line icons ===== */
+/* ===== VALUES — white statement (the hero window grows into it) + the jacket index ===== */
 .values {
   position: relative;
   background: #fff;
   color: #000;
   padding: clamp(72px, 10vw, 160px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 112px);
   display: grid;
-  gap: clamp(64px, 9vw, 144px);
+  gap: clamp(48px, 7vw, 112px);
 }
 
 .values-head { justify-self: end; display: grid; justify-items: end; gap: 20px; }
@@ -23,27 +23,13 @@
 .values-star { position: absolute; top: -0.12em; right: -0.42em; font-size: 0.6em; }
 .values-note { font-size: clamp(15px, 1.25vw, 19px); font-weight: 500; color: var(--n-600); }
 
-.values-list {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 24px;
-}
-.values-item {
-  display: grid;
-  gap: 20px;
-  font-size: clamp(15px, 1.25vw, 19px);
-  font-weight: 500;
-  line-height: 1.25;
-}
-.values-item svg { width: 48px; height: 48px; }
-
-@media (max-width: 700px) {
-  .values-list { grid-template-columns: 1fr; }
-  .values-item { grid-template-columns: 48px 1fr; align-items: center; }
+/* Wide screens: title and jacket side by side, read as one idea (like the FAQ, a smaller title). */
+@media (min-width: 1100px) {
+  .values { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .values-title { font-size: clamp(44px, 4.8vw, 92px); }
 }
 
-/* Scroll-driven reveal: lines rise out of their mask, icons draw their strokes.
+/* Scroll-driven reveal: the title lines rise out of their mask.
    Browsers without view timelines simply show the finished state. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -54,20 +40,103 @@
     }
     .values-line:nth-child(2) > span { animation-range: entry 20% cover 40%; }
     .values-line:nth-child(3) > span { animation-range: entry 30% cover 45%; }
-
-    .values-item svg :is(path, rect, circle) {
-      stroke-dasharray: 1;
-      animation: values-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-    .values-item span {
-      animation: values-fade linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 100%;
-    }
   }
 }
 @keyframes values-rise { from { transform: translateY(105%); } }
-@keyframes values-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes values-fade { from { opacity: 0; transform: translateY(12px); } }
+
+/* ===== Jacket index: a 3:4 stage (poster or 3D canvas), parts linked to sections.
+   Labels sit in a column on each side, joined to their part by a thin line, like a garment spec sheet. ===== */
+.jacket {
+  --col: clamp(70px, 13vw, 180px);   /* label column on each side of the stage */
+  --gap: 3%;                         /* from the stage edge to a label, in % of the stage width */
+  justify-self: center;
+  width: 100%;
+  max-width: calc(min(560px, 66vh) + 2 * var(--col));
+  padding-inline: var(--col);
+}
+/* Two columns: narrower label columns, so the jacket keeps the space. */
+@media (min-width: 1100px) { .jacket { --col: clamp(70px, 9vw, 150px); } }
+.jacket-stage { position: relative; aspect-ratio: 3 / 4; }
+/* Soft floor shadow so the jacket stands on the page instead of floating. */
+.jacket-stage::before {
+  content: '';
+  position: absolute;
+  left: 20%; right: 20%; bottom: 3%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,0.16), transparent);
+}
+.jacket-poster, .jacket-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jacket-poster { object-fit: contain; transition: opacity .4s ease; }
+.jacket-canvas { opacity: 0; transition: opacity .4s ease; }
+.jacket.is-3d .jacket-canvas { opacity: 1; }
+.jacket.is-3d .jacket-poster { opacity: 0; }   /* stays in the tree for its alt text */
+
+.jacket-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.jacket-lines line { stroke: var(--n-400); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+.jacket-parts { position: absolute; inset: 0; }
+/* Each link spans the stage so its dot and label can use stage percentages; only they take clicks. */
+.jacket-part { position: absolute; inset: 0; pointer-events: none; color: #000; }
+.jacket-part:focus-visible { outline: none; }
+.jacket-dot {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 12px; height: 12px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #000;   /* reads on the black canvas and on the white page */
+}
+/* The patch is its own button: no dot, the hit area covers the patch (44px minimum). */
+.jacket-part.patch .jacket-dot { width: 11%; height: 9%; min-width: 44px; min-height: 44px; background: none; box-shadow: none; border-radius: 6px; pointer-events: auto; }
+.jacket-label {
+  position: absolute;
+  top: calc(var(--ly) * 1%);
+  translate: 0 -50%;
+  display: grid;
+  width: max-content;
+  max-width: calc(var(--col) - 4px);
+  font-size: clamp(13px, 1.15vw, 17px);
+  font-weight: 700;
+  line-height: 1.15;
+  pointer-events: auto;
+}
+/* Hit area: 44px minimum, centred on the label (same-side labels sit 23%+ apart, so these never cover a neighbour's text) */
+.jacket-label::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: max(44px, 100% + 12px);
+  height: max(44px, 100% + 12px);
+  translate: -50% -50%;
+}
+.jacket-label small { font-size: 0.78em; font-weight: 500; color: var(--n-500); }
+.jacket-part.left .jacket-label { right: calc(100% + var(--gap)); text-align: right; }
+.jacket-part.right .jacket-label { left: calc(100% + var(--gap)); }
+.jacket-part:focus-visible .jacket-label { outline: 2px solid #000; outline-offset: 4px; border-radius: 4px; }
+.jacket-part:focus-visible.patch .jacket-dot { outline: 2px solid #000; outline-offset: 2px; }
+@media (hover: hover) {
+  .jacket-part:hover .jacket-label { text-decoration: underline; text-underline-offset: 3px; }
+  .jacket-part:hover .jacket-dot { scale: 1.25; }
+}
+.jacket-dot { transition: scale .15s ease-out, opacity .15s ease; }
+
+/* Parts show once the jacket faces front, one after another; they leave faster than they come. */
+.jacket-dot, .jacket-label, .jacket-lines line { opacity: 0; }
+.jacket-label { transition: opacity .15s ease, translate .15s ease; translate: 0 calc(-50% + 6px); }
+.jacket:not(.is-front):not(:focus-within) :is(.jacket-dot, .jacket-label) { pointer-events: none; }
+.jacket:is(.is-front, :focus-within) :is(.jacket-dot, .jacket-label, .jacket-lines line) {
+  opacity: 1;
+  transition: opacity .3s ease-out calc(var(--i) * 50ms), translate .3s ease-out calc(var(--i) * 50ms), scale .15s ease-out;
+}
+.jacket:is(.is-front, :focus-within) .jacket-label { translate: 0 -50%; }
+.jacket-lines line { transition: opacity .15s ease; }
+
+.jacket-hint { margin-top: 20px; text-align: center; font-size: clamp(14px, 1.1vw, 16px); color: var(--n-500); }
+
+@media (max-width: 400px) {
+  .jacket { --col: 66px; }
+  .jacket-label { font-size: 12px; }
+}

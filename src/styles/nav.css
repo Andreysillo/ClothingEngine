@@ -121,7 +121,7 @@ a.pill > svg, .nav-cta > svg, .services-both a > svg { transition: translate .15
 .pill.lang-toggle .lang-on { opacity: 1; font-weight: 700; }
 
 /* Press feedback: a small dip, never from or to 0. */
-.pill:active, .nav-cta:active, .menu-dock:active, .contact-pill:active, .pd-nav-item:active { scale: 0.97; }
+.pill:active, .nav-cta:active, .menu-dock:active, .contact-pill:active, .pd-nav-item:active, .jacket-part:active .jacket-label { scale: 0.97; }
 
 /* Menu overlay */
 .menu-overlay {
